@@ -1,0 +1,605 @@
+/* Nubira Group Landing Page Styles */
+.ng-page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #111827;
+  background-color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.ng-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* NAVBAR */
+.ng-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #f1f3f6;
+  padding: 18px 0;
+}
+
+.ng-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ng-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ng-logo-n {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ng-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.ng-logo-ubira {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: #2563EB;
+}
+
+.ng-logo-group {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #1F2937;
+  margin-top: 2px;
+}
+
+.ng-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.ng-nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4B5563;
+  text-decoration: none;
+  transition: color 0.2s;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.ng-nav-link:hover {
+  color: #2563EB;
+}
+
+.ng-nav-link.active {
+  color: #111827;
+  font-weight: 600;
+}
+
+.ng-nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #111827;
+}
+
+.ng-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  border: 1px solid #1F2937;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1F2937;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.ng-contact-btn:hover {
+  background-color: #1F2937;
+  color: #ffffff;
+}
+
+/* HERO */
+.ng-hero {
+  position: relative;
+  padding: 100px 0 120px;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 10% 20%, rgba(186, 230, 253, 0.35) 0%, transparent 40%),
+              radial-gradient(circle at 90% 70%, rgba(191, 219, 254, 0.4) 0%, transparent 45%);
+}
+
+.ng-hero-content {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ng-hero-title {
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #3154FE;
+  margin-bottom: 20px;
+  line-height: 1.05;
+}
+
+.ng-hero-subtitle {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 18px;
+  letter-spacing: -0.5px;
+}
+
+.ng-hero-desc {
+  font-size: 18px;
+  color: #4B5563;
+  line-height: 1.6;
+  max-width: 620px;
+  margin: 0 auto 36px;
+}
+
+.ng-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  background-color: #3052FF;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(48, 82, 255, 0.3);
+  transition: all 0.25s ease;
+}
+
+.ng-btn-primary:hover {
+  background-color: #1E40EE;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(48, 82, 255, 0.4);
+}
+
+/* SECTION 2: PORTFOLIO OF BRANDS */
+.ng-brands-section {
+  padding: 80px 0 100px;
+  background-color: #ffffff;
+}
+
+.ng-section-header {
+  margin-bottom: 48px;
+}
+
+.ng-section-title {
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.ng-section-subtitle {
+  font-size: 16px;
+  color: #6B7280;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  max-width: 780px;
+}
+
+.ng-accent-bar {
+  width: 90px;
+  height: 4px;
+  background-color: #3052FF;
+  border-radius: 2px;
+}
+
+.ng-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .ng-brands-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ng-brands-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ng-brand-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease;
+}
+
+.ng-brand-card:hover {
+  transform: translateY(-4px);
+}
+
+.ng-brand-banner {
+  aspect-ratio: 16 / 11;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.25s ease;
+}
+
+.ng-brand-card:hover .ng-brand-banner {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.ng-banner-riksho {
+  background-color: #4338CA;
+  color: #ffffff;
+}
+
+.ng-banner-zigza {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #111827;
+}
+
+.ng-banner-anga9 {
+  background-color: #2563EB;
+  color: #ffffff;
+}
+
+.ng-banner-gargi {
+  background-color: #6B1D2F;
+  color: #ffffff;
+}
+
+.ng-brand-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.ng-brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.ng-brand-tagline {
+  font-size: 15px;
+  font-weight: 600;
+  color: #6B7280;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.ng-brand-desc {
+  font-size: 13.5px;
+  color: #9CA3AF;
+  line-height: 1.55;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.ng-brand-arrow {
+  color: #6B7280;
+  font-size: 18px;
+  transition: transform 0.2s, color 0.2s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ng-brand-card:hover .ng-brand-arrow {
+  transform: translateX(4px);
+  color: #3052FF;
+}
+
+/* SECTION 3: VISION & MISSION */
+.ng-vision-section {
+  padding: 90px 0 100px;
+  background-color: #ffffff;
+  border-top: 1px solid #f1f3f6;
+}
+
+.ng-vision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 56px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .ng-vision-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+.ng-handshake-wrapper {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+  aspect-ratio: 16 / 12;
+  background: linear-gradient(135deg, #0d1b3e 0%, #17326b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ng-handshake-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ng-vision-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.ng-vision-lead {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #374151;
+  margin-bottom: 36px;
+}
+
+.ng-vision-lead strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+.ng-vision-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 600px) {
+  .ng-vision-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ng-point-icon {
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111827;
+}
+
+.ng-point-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.ng-point-desc {
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.5;
+}
+
+/* SECTION 4: SHARED VALUES */
+.ng-values-section {
+  padding: 90px 0 110px;
+  background-color: #ffffff;
+  border-top: 1px solid #f1f3f6;
+}
+
+.ng-values-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .ng-values-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.ng-values-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.ng-values-title {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  letter-spacing: -0.5px;
+}
+
+.ng-values-desc {
+  font-size: 15px;
+  color: #6B7280;
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+
+.ng-values-arrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 22px;
+  color: #6B7280;
+}
+
+.ng-values-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 28px;
+}
+
+@media (max-width: 600px) {
+  .ng-values-cards {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.ng-value-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.ng-value-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.ng-icon-blue {
+  background-color: #E0F2FE;
+  color: #0284C7;
+}
+
+.ng-icon-purple {
+  background-color: #F3E8FF;
+  color: #9333EA;
+}
+
+.ng-icon-green {
+  background-color: #DCFCE7;
+  color: #16A34A;
+}
+
+.ng-icon-orange {
+  background-color: #FFEDD5;
+  color: #EA580C;
+}
+
+.ng-value-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.ng-value-text {
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.5;
+}
+
+/* SECTION 5: FOOTER */
+.ng-footer {
+  margin-top: auto;
+}
+
+.ng-footer-banner {
+  background-color: #F4F6FB;
+  padding: 64px 0 54px;
+  border-top: 1px solid #E5E7EB;
+}
+
+.ng-footer-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+@media (max-width: 900px) {
+  .ng-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 540px) {
+  .ng-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.ng-footer-col h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 18px;
+}
+
+.ng-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ng-footer-col a {
+  font-size: 14px;
+  color: #6B7280;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.ng-footer-col a:hover {
+  color: #2563EB;
+}
+
+.ng-footer-bottom {
+  background-color: #ffffff;
+  padding: 22px 0;
+  border-top: 1px solid #f1f3f6;
+  font-size: 13px;
+  color: #9CA3AF;
+}
+
+.ng-footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}

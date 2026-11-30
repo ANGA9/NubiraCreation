@@ -1,0 +1,371 @@
+import React from 'react'
+import './NubiraGroupLanding.css'
+
+interface NubiraGroupLandingProps {
+  onNavigateToCreation?: () => void
+}
+
+export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroupLandingProps) {
+  const brands = [
+    {
+      id: 'riksho',
+      name: 'Riksho',
+      tagline: 'Moving People. Moving Possibilities.',
+      description:
+        'Connecting people and businesses through seamless rides, local transport and reliable parcel delivery — all in one platform.',
+      url: 'https://riksho.com',
+      bannerClass: 'ng-banner-riksho',
+      logo: (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <span style={{ fontSize: '34px', fontWeight: 700, letterSpacing: '-0.5px' }}>riksh</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(1px)' }}>
+            <circle cx="12" cy="12" r="10"/>
+            <path d="m4.93 4.93 4.24 4.24"/>
+            <path d="m14.83 9.17 4.24-4.24"/>
+            <path d="m14.83 14.83 4.24 4.24"/>
+            <path d="m9.17 14.83-4.24 4.24"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+        </div>
+      ),
+    },
+    {
+      id: 'zigza',
+      name: 'Zigza',
+      tagline: 'Smarter Inventory. Better Decisions.',
+      description:
+        'Helping garment businesses streamline inventory, improve stock visibility and make smarter operational decisions with AI-driven insights.',
+      url: 'https://zigza.in',
+      bannerClass: 'ng-banner-zigza',
+      logo: (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M4 14L10 8L14 12L20 6" stroke="#0EA5E9" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M15 6H20V11" stroke="#0EA5E9" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          <span style={{ fontSize: '30px', fontWeight: 900, letterSpacing: '1px', color: '#0F172A' }}>ZIGZA</span>
+        </div>
+      ),
+    },
+    {
+      id: 'anga9',
+      name: 'Anga9',
+      tagline: 'Connecting Businesses. Creating Opportunities.',
+      description:
+        'Empowering businesses to discover suppliers, access products and build stronger commercial connections through a unified B2B marketplace.',
+      url: 'https://anga9.com',
+      bannerClass: 'ng-banner-anga9',
+      logo: (
+        <span style={{ fontSize: '38px', fontWeight: 800, letterSpacing: '-0.5px' }}>anga9</span>
+      ),
+    },
+    {
+      id: 'house-of-gargi',
+      name: 'House of gargi',
+      tagline: 'Crafted by Hand. Worn with Meaning.',
+      description:
+        'Celebrating the beauty of handcrafted creations through thoughtfully made sarees, kurtas and distinctive pieces rooted in artistry and individuality.',
+      url: 'https://gargisaha.com',
+      bannerClass: 'ng-banner-gargi',
+      logo: (
+        <span style={{ fontFamily: 'Georgia, "Playfair Display", cursive, serif', fontSize: '28px', fontStyle: 'italic', fontWeight: 500, letterSpacing: '0.5px' }}>
+          House Of Gargi
+        </span>
+      ),
+    },
+  ]
+
+  const handleCreationClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    if (onNavigateToCreation) {
+      onNavigateToCreation()
+    } else {
+      window.history.pushState({}, '', '/nubira-creation')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    }
+  }
+
+  return (
+    <div className="ng-page">
+      {/* SECTION 1: HEADER & NAVBAR */}
+      <header className="ng-navbar">
+        <div className="ng-container ng-nav-inner">
+          {/* Logo */}
+          <a href="/" className="ng-logo">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" className="ng-logo-n">
+              <path d="M8 32V8L26 32V8" stroke="#3154FE" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <div className="ng-logo-text">
+              <span className="ng-logo-ubira">UBIRA</span>
+              <span className="ng-logo-group">GROUP</span>
+            </div>
+          </a>
+
+          {/* Nav Links */}
+          <nav className="ng-nav-links">
+            <a href="/" className="ng-nav-link active">Home</a>
+            <a href="#about" className="ng-nav-link">About</a>
+            <a href="#brands" className="ng-nav-link">Our Brands</a>
+            <a href="#careers" className="ng-nav-link">Careers</a>
+            <a href="#contact" className="ng-contact-btn">
+              <span>Contact</span>
+              <span>→</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      {/* SECTION 1: HERO SECTION */}
+      <section className="ng-hero">
+        <div className="ng-container ng-hero-content">
+          <h1 className="ng-hero-title">The Nubira Group</h1>
+          <p className="ng-hero-subtitle">One group multiple possibilites</p>
+          <p className="ng-hero-desc">
+            A technology-led holding company building innovative brands for a smarter, moreconnected future.
+          </p>
+          <a href="#brands" className="ng-btn-primary">
+            <span>Explore Our Brands</span>
+            <span>→</span>
+          </a>
+        </div>
+      </section>
+
+      {/* SECTION 2: PORTFOLIO OF BRANDS */}
+      <section id="brands" className="ng-brands-section">
+        <div className="ng-container">
+          <div className="ng-section-header">
+            <h2 className="ng-section-title">A diverse portfolio of growing companies</h2>
+            <p className="ng-section-subtitle">
+              From e-commerce to lifestyle, from digital platforms to community-driven spaces — our brands are built for the next generation.
+            </p>
+            <div className="ng-accent-bar"></div>
+          </div>
+
+          <div className="ng-brands-grid">
+            {brands.map((brand) => (
+              <a
+                key={brand.id}
+                href={brand.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ng-brand-card"
+                title={`Visit ${brand.name} (${brand.url})`}
+              >
+                <div className={`ng-brand-banner ${brand.bannerClass}`}>
+                  {brand.logo}
+                </div>
+                <div className="ng-brand-info">
+                  <h3 className="ng-brand-name">{brand.name}</h3>
+                  <h4 className="ng-brand-tagline">{brand.tagline}</h4>
+                  <p className="ng-brand-desc">{brand.description}</p>
+                  <div className="ng-brand-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: VISION & MISSION */}
+      <section id="about" className="ng-vision-section">
+        <div className="ng-container">
+          <div className="ng-vision-grid">
+            {/* Left: Futuristic Blue Digital Handshake Graphic / Card */}
+            <div className="ng-handshake-wrapper">
+              <img
+                src="/digital_handshake.png"
+                alt="Nubira Technology & Human Connection"
+                className="ng-handshake-img"
+                onError={(e) => {
+                  // Fallback decorative styling if image path is altered
+                  (e.target as HTMLElement).style.display = 'none'
+                }}
+              />
+            </div>
+
+            {/* Right: Vision & Mission Content */}
+            <div className="ng-vision-content">
+              <p className="ng-vision-lead">
+                <strong>Nubira Group</strong> is a parent company that brings together multiple software and consumer-focused brands under one vision — to build sustainable, innovative businesses that create long-term value.
+              </p>
+
+              <div className="ng-vision-points">
+                <div>
+                  <div className="ng-point-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </div>
+                  <h4 className="ng-point-title">Our Vision</h4>
+                  <p className="ng-point-desc">
+                    To be a leading multi-brand technology group, known for innovation, trust and positive impact in everyday lives.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="ng-point-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <circle cx="12" cy="12" r="6"/>
+                      <circle cx="12" cy="12" r="2"/>
+                    </svg>
+                  </div>
+                  <h4 className="ng-point-title">Our Mission</h4>
+                  <p className="ng-point-desc">
+                    To build and scale high-quality digital and consumer brands through technology, people and a long-term approach to growth.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: SHARED VALUES */}
+      <section id="values" className="ng-values-section">
+        <div className="ng-container">
+          <div className="ng-values-grid">
+            <div className="ng-values-left">
+              <h2 className="ng-values-title">
+                Different<br />
+                businesses.<br />
+                Shared values.
+              </h2>
+              <p className="ng-values-desc">
+                Each brand operates independently, with its own team, culture and market focus — while being part of a larger ecosystem that supports collaboration, innovation and sustainable growth.
+              </p>
+              <div className="ng-values-arrow">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <div className="ng-values-cards">
+              {/* Value 1: Technology & Innovation */}
+              <div className="ng-value-item">
+                <div className="ng-value-icon-circle ng-icon-blue">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                </div>
+                <h4 className="ng-value-title">Technology &amp; Innovation</h4>
+                <p className="ng-value-text">Building digital products for real-world problems.</p>
+              </div>
+
+              {/* Value 2: Entrepreneurship & Agility */}
+              <div className="ng-value-item">
+                <div className="ng-value-icon-circle ng-icon-purple">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="4" width="18" height="12" rx="2"/>
+                    <line x1="2" y1="20" x2="22" y2="20"/>
+                  </svg>
+                </div>
+                <h4 className="ng-value-title">Entrepreneurship &amp; Agility</h4>
+                <p className="ng-value-text">Independent teams. Fast execution.</p>
+              </div>
+
+              {/* Value 3: Long-term Thinking */}
+              <div className="ng-value-item">
+                <div className="ng-value-icon-circle ng-icon-green">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6v2h8v-2c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z"/>
+                    <line x1="9" y1="21" x2="15" y2="21"/>
+                  </svg>
+                </div>
+                <h4 className="ng-value-title">Long-term Thinking</h4>
+                <p className="ng-value-text">Sustainable growth beyond short-term gains.</p>
+              </div>
+
+              {/* Value 4: People & Communities */}
+              <div className="ng-value-item">
+                <div className="ng-value-icon-circle ng-icon-orange">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </div>
+                <h4 className="ng-value-title">People &amp; Communities</h4>
+                <p className="ng-value-text">Empowering teams, users and local ecosystems.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: FOOTER */}
+      <footer id="contact" className="ng-footer">
+        <div className="ng-footer-banner">
+          <div className="ng-container ng-footer-grid">
+            {/* Col 1: Logo */}
+            <div className="ng-footer-col">
+              <a href="/" className="ng-logo">
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" className="ng-logo-n">
+                  <path d="M8 32V8L26 32V8" stroke="#3154FE" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <div className="ng-logo-text">
+                  <span className="ng-logo-ubira">UBIRA</span>
+                  <span className="ng-logo-group">GROUP</span>
+                </div>
+              </a>
+            </div>
+
+            {/* Col 2: Our Brands */}
+            <div className="ng-footer-col">
+              <h4>Our Brands</h4>
+              <ul>
+                <li><a href="https://riksho.com" target="_blank" rel="noopener noreferrer">Riksho</a></li>
+                <li><a href="https://anga9.com" target="_blank" rel="noopener noreferrer">Anga9</a></li>
+                <li><a href="https://zigza.in" target="_blank" rel="noopener noreferrer">Zigza</a></li>
+                <li><a href="https://gargisaha.com" target="_blank" rel="noopener noreferrer">House of gargi</a></li>
+                <li>
+                  <a href="/nubira-creation" onClick={handleCreationClick} style={{ color: '#2563EB', fontWeight: 600 }}>
+                    Nubira Creation →
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Col 3: About */}
+            <div className="ng-footer-col">
+              <h4>About</h4>
+              <ul>
+                <li><a href="#about">Culture</a></li>
+                <li><a href="#careers">Careers</a></li>
+                <li><a href="#about">Impact</a></li>
+                <li><a href="#about">Blog</a></li>
+              </ul>
+            </div>
+
+            {/* Col 4: Get In Touch */}
+            <div className="ng-footer-col">
+              <h4>Get In Touch</h4>
+              <ul>
+                <li><a href="mailto:contact@nubiragroup.com">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer Bottom Bar */}
+        <div className="ng-footer-bottom">
+          <div className="ng-container ng-footer-bottom-inner">
+            <span>© 2025 Nubira Group. All rights reserved.</span>
+            <span>Building innovative brands for a better tomorrow.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
