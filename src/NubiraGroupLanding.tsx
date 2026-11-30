@@ -1,6 +1,12 @@
 import React from 'react'
 import './NubiraGroupLanding.css'
 
+import rikshoImg from './assets/images/riksho.png'
+import zigzaImg from './assets/images/zigza.png'
+import anga9Img from './assets/images/anga9.png'
+import hogImg from './assets/images/hog.png'
+import handshakeImg from './assets/images/handshake.png'
+
 interface NubiraGroupLandingProps {
   onNavigateToCreation?: () => void
 }
@@ -14,20 +20,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       description:
         'Connecting people and businesses through seamless rides, local transport and reliable parcel delivery — all in one platform.',
       url: 'https://riksho.com',
-      bannerClass: 'ng-banner-riksho',
-      logo: (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-          <span style={{ fontSize: '34px', fontWeight: 700, letterSpacing: '-0.5px' }}>riksh</span>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(1px)' }}>
-            <circle cx="12" cy="12" r="10"/>
-            <path d="m4.93 4.93 4.24 4.24"/>
-            <path d="m14.83 9.17 4.24-4.24"/>
-            <path d="m14.83 14.83 4.24 4.24"/>
-            <path d="m9.17 14.83-4.24 4.24"/>
-            <circle cx="12" cy="12" r="2"/>
-          </svg>
-        </div>
-      ),
+      image: rikshoImg,
     },
     {
       id: 'zigza',
@@ -36,16 +29,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       description:
         'Helping garment businesses streamline inventory, improve stock visibility and make smarter operational decisions with AI-driven insights.',
       url: 'https://zigza.in',
-      bannerClass: 'ng-banner-zigza',
-      logo: (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-            <path d="M4 14L10 8L14 12L20 6" stroke="#0EA5E9" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M15 6H20V11" stroke="#0EA5E9" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          <span style={{ fontSize: '30px', fontWeight: 900, letterSpacing: '1px', color: '#0F172A' }}>ZIGZA</span>
-        </div>
-      ),
+      image: zigzaImg,
     },
     {
       id: 'anga9',
@@ -54,10 +38,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       description:
         'Empowering businesses to discover suppliers, access products and build stronger commercial connections through a unified B2B marketplace.',
       url: 'https://anga9.com',
-      bannerClass: 'ng-banner-anga9',
-      logo: (
-        <span style={{ fontSize: '38px', fontWeight: 800, letterSpacing: '-0.5px' }}>anga9</span>
-      ),
+      image: anga9Img,
     },
     {
       id: 'house-of-gargi',
@@ -66,12 +47,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       description:
         'Celebrating the beauty of handcrafted creations through thoughtfully made sarees, kurtas and distinctive pieces rooted in artistry and individuality.',
       url: 'https://gargisaha.com',
-      bannerClass: 'ng-banner-gargi',
-      logo: (
-        <span style={{ fontFamily: 'Georgia, "Playfair Display", cursive, serif', fontSize: '28px', fontStyle: 'italic', fontWeight: 500, letterSpacing: '0.5px' }}>
-          House Of Gargi
-        </span>
-      ),
+      image: hogImg,
     },
   ]
 
@@ -92,7 +68,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
         <div className="ng-container ng-nav-inner">
           {/* Logo */}
           <a href="/" className="ng-logo">
-            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" className="ng-logo-n">
+            <svg width="34" height="34" viewBox="0 0 40 40" fill="none" className="ng-logo-n">
               <path d="M8 32V8L26 32V8" stroke="#3154FE" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <div className="ng-logo-text">
@@ -151,8 +127,8 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                 className="ng-brand-card"
                 title={`Visit ${brand.name} (${brand.url})`}
               >
-                <div className={`ng-brand-banner ${brand.bannerClass}`}>
-                  {brand.logo}
+                <div className="ng-brand-banner">
+                  <img src={brand.image} alt={brand.name} className="ng-brand-img" />
                 </div>
                 <div className="ng-brand-info">
                   <h3 className="ng-brand-name">{brand.name}</h3>
@@ -175,16 +151,12 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       <section id="about" className="ng-vision-section">
         <div className="ng-container">
           <div className="ng-vision-grid">
-            {/* Left: Futuristic Blue Digital Handshake Graphic / Card */}
+            {/* Left: Handshake Image provided by user */}
             <div className="ng-handshake-wrapper">
               <img
-                src="/digital_handshake.png"
+                src={handshakeImg}
                 alt="Nubira Technology & Human Connection"
                 className="ng-handshake-img"
-                onError={(e) => {
-                  // Fallback decorative styling if image path is altered
-                  (e.target as HTMLElement).style.display = 'none'
-                }}
               />
             </div>
 
@@ -199,7 +171,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                   <div className="ng-point-icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                      <circle cx="12" cy="12" r="3"/>
+                      <circle cx="12" cy="2" r="3"/>
                     </svg>
                   </div>
                   <h4 className="ng-point-title">Our Vision</h4>
