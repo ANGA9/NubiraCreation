@@ -115,7 +115,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
             </h1>
             <p
               style={{
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontSize: '18px',
                 color: '#4B5563',
                 lineHeight: 1.55,
@@ -130,7 +130,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
               display: 'grid',
               gridTemplateColumns: '1.35fr 0.85fr',
               gap: '40px',
-              alignItems: 'start',
+              alignItems: 'stretch',
               maxWidth: '1200px',
               margin: '0 auto',
             }}
@@ -186,66 +186,174 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                     setSent(true)
                   }}
                 >
-                  <select
-                    className="ng-field"
-                    value={form.company}
-                    onChange={(e) => setForm({ ...form, company: e.target.value })}
-                    aria-label="Select company"
-                  >
-                    <option value="The Nubira Group">The Nubira Group</option>
-                    <option value="Riksho">Riksho</option>
-                    <option value="Zigza">Zigza</option>
-                    <option value="Dusmint">Dusmint</option>
-                    <option value="House of Gargi">House of Gargi</option>
-                    <option value="Anga9">Anga9</option>
-                    <option value="Nubira Creation">Nubira Creation</option>
-                  </select>
-
-                  <input
-                    type="text"
-                    required
-                    placeholder="Your name"
-                    className="ng-field"
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  />
-
-                  <div className="ng-field-row">
-                    <input
-                      type="email"
-                      required
-                      placeholder="Your email"
+                  <div>
+                    <label
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '11.5px',
+                        fontWeight: 600,
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        color: '#374151',
+                        marginBottom: '6px',
+                      }}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M9 3v18" />
+                      </svg>
+                      SELECT COMPANY
+                    </label>
+                    <select
                       className="ng-field"
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    />
+                      style={{ borderRadius: '4px' }}
+                      value={form.company}
+                      onChange={(e) => setForm({ ...form, company: e.target.value })}
+                      aria-label="Select company"
+                    >
+                      <option value="The Nubira Group">The Nubira Group</option>
+                      <option value="Riksho">Riksho</option>
+                      <option value="Zigza">Zigza</option>
+                      <option value="Dusmint">Dusmint</option>
+                      <option value="House of Gargi">House of Gargi</option>
+                      <option value="Anga9">Anga9</option>
+                      <option value="Nubira Creation">Nubira Creation</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '11.5px',
+                        fontWeight: 600,
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        color: '#374151',
+                        marginBottom: '6px',
+                      }}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                      YOUR NAME
+                    </label>
                     <input
-                      type="tel"
+                      type="text"
                       required
-                      placeholder="+91 Phone number"
+                      placeholder="Your name"
                       className="ng-field"
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      style={{ borderRadius: '4px' }}
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
                     />
                   </div>
 
-                  <textarea
-                    required
-                    rows={5}
-                    placeholder="Detailed query"
-                    className="ng-field"
-                    value={form.query}
-                    onChange={(e) => setForm({ ...form, query: e.target.value })}
-                  />
+                  <div className="ng-field-row">
+                    <div>
+                      <label
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          fontSize: '11.5px',
+                          fontWeight: 600,
+                          letterSpacing: '0.08em',
+                          textTransform: 'uppercase',
+                          color: '#374151',
+                          marginBottom: '6px',
+                        }}
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="2" y="4" width="20" height="16" rx="2" />
+                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                        YOUR EMAIL
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="Your email"
+                        className="ng-field"
+                        style={{ borderRadius: '4px' }}
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          fontSize: '11.5px',
+                          fontWeight: 600,
+                          letterSpacing: '0.08em',
+                          textTransform: 'uppercase',
+                          color: '#374151',
+                          marginBottom: '6px',
+                        }}
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                        PHONE NUMBER
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="+91 Phone number"
+                        className="ng-field"
+                        style={{ borderRadius: '4px' }}
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      />
+                    </div>
+                  </div>
 
-                  <button type="submit" className="ng-modal-submit">
+                  <div>
+                    <label
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '11.5px',
+                        fontWeight: 600,
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        color: '#374151',
+                        marginBottom: '6px',
+                      }}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                      </svg>
+                      DETAILED QUERY
+                    </label>
+                    <textarea
+                      required
+                      rows={5}
+                      placeholder="Detailed query"
+                      className="ng-field"
+                      style={{ borderRadius: '4px' }}
+                      value={form.query}
+                      onChange={(e) => setForm({ ...form, query: e.target.value })}
+                    />
+                  </div>
+
+                  <button type="submit" className="ng-modal-submit" style={{ borderRadius: '4px' }}>
                     Send
                   </button>
                 </form>
               )}
             </motion.div>
 
-            {/* Right: Smaller Sharp Visual Frame */}
+            {/* Right: Sharp Visual Frame matching form height */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -254,7 +362,8 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 borderRadius: '4px',
                 overflow: 'hidden',
                 border: '1px solid #d1d5db',
-                height: '340px',
+                height: '100%',
+                minHeight: '340px',
                 backgroundColor: '#f8fafc',
               }}
             >

@@ -21,8 +21,8 @@
 
 ### Font Families
 1. **Display / Editorial Headings:** `Newsreader` (serif) — Light/Regular editorial contrast.
-2. **Body / Subheadings:** `Inter` (sans-serif) — Clean neo-grotesque readability with tight tracking (`-0.01em` to `-0.015em`).
-3. **UI / Navigation / Buttons:** `DM Sans` (sans-serif) — Geometric, crisp medium-weight interface typography.
+2. **Body / Subheadings:** `Plus Jakarta Sans` (sans-serif) — Clean neo-grotesque readability with tight tracking (`-0.01em` to `-0.015em`).
+3. **UI / Navigation / Buttons:** `Outfit` (sans-serif) — Geometric, crisp medium-weight interface typography.
 
 ### Type Scale
 
@@ -30,9 +30,9 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Hero Headline (`H1`)** | `Newsreader` | `400` | `clamp(42px, 4.6vw, 62px)` | `1.06` | `-0.025em` |
 | **Section Heading (`H2`)** | `Newsreader` | `400` | `clamp(36px, 4.2vw, 52px)` | `1.10` | `-0.02em` |
-| **Hero Subtext** | `Inter` | `400` | `clamp(17px, 1.65vw, 21px)` | `1.55` | `-0.015em` |
-| **Section Subheading** | `Inter` | `400` | `18px` | `1.55` | `-0.01em` |
-| **Card Tagline (`H4`)** | `Inter` | `600` | `19px` | `1.35` | `-0.01em` |
-| **Body / Card Description** | `Inter` | `400` | `15.5px` | `1.55` | `-0.01em` |
-| **Navbar Links** | `DM Sans` | `500` | `15.5px` | `1.2` | `0` |
-| **Buttons & CTAs** | `DM Sans` | `500`–`600` | `15px` | `1.2` | `0` |
+| **Hero Subtext** | `Plus Jakarta Sans` | `400` | `clamp(17px, 1.65vw, 21px)` | `1.55` | `-0.015em` |
+| **Section Subheading** | `Plus Jakarta Sans` | `400` | `18px` | `1.55` | `-0.01em` |
+| **Card Tagline (`H4`)** | `Plus Jakarta Sans` | `600` | `19px` | `1.35` | `-0.01em` |
+| **Body / Card Description** | `Plus Jakarta Sans` | `400` | `15.5px` | `1.55` | `-0.01em` |
+| **Navbar Links** | `Outfit` | `500` | `15.5px` | `1.2` | `0` |
+| **Buttons & CTAs** | `Outfit` | `500`–`600` | `15px` | `1.2` | `0` |

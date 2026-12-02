@@ -1,6 +1,6 @@
 /* Nubira Group Landing Page Styles */
 .ng-page {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #111827;
   background-color: #ffffff;
   min-height: 100vh;
@@ -20,7 +20,7 @@
 
 /* NAVBAR (Spark-inspired clean bar + scroll progress) */
 .ng-navbar {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -283,7 +283,7 @@
 }
 
 .ng-hero-desc {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(17px, 1.65vw, 21px);
   color: #4B5563;
   line-height: 1.55;
@@ -294,7 +294,7 @@
 }
 
 .ng-btn-primary {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -463,7 +463,7 @@
 }
 
 .ng-section-subtitle {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 18px;
   color: #4B5563;
   line-height: 1.55;
@@ -553,7 +553,7 @@
 }
 
 .ng-brand-tagline {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 19px;
   font-weight: 600;
   color: #111827;
@@ -563,7 +563,7 @@
 }
 
 .ng-brand-desc {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 15.5px;
   color: #4B5563;
   line-height: 1.55;
@@ -622,7 +622,7 @@
 }
 
 .ng-about-lead {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 19px;
   line-height: 1.6;
   color: #374151;
@@ -674,7 +674,7 @@
 }
 
 .ng-about-card-title {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 18px;
   font-weight: 600;
   color: #111827;
@@ -683,7 +683,7 @@
 }
 
 .ng-about-card-desc {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 15px;
   color: #4B5563;
   line-height: 1.55;
@@ -707,7 +707,7 @@
 }
 
 .ng-stat-label {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 13.5px;
   font-weight: 500;
   color: #6B7280;
@@ -778,7 +778,7 @@
 }
 
 .ng-value-title {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 18.5px;
   font-weight: 600;
   color: #111827;
@@ -788,7 +788,7 @@
 }
 
 .ng-value-text {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 15px;
   color: #4B5563;
   line-height: 1.55;
@@ -828,7 +828,7 @@
 }
 
 .ng-investor-eyebrow {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -847,7 +847,7 @@
 }
 
 .ng-investor-desc {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 15px;
   color: #4B5563;
   line-height: 1.6;
@@ -866,7 +866,7 @@
 }
 
 .ng-investor-cta-text {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 17px;
   font-weight: 500;
   color: #111827;
@@ -920,7 +920,7 @@
 }
 
 .ng-footer-tagline {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.9);
@@ -941,7 +941,7 @@
   border: none;
   outline: none;
   padding: 10px 12px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 14.5px;
   color: #111827;
   background: transparent;
@@ -953,7 +953,7 @@
 }
 
 .ng-footer-submit {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   background-color: #13214E;
   color: #ffffff;
   border: none;
@@ -971,7 +971,7 @@
 }
 
 .ng-footer-col h4 {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 15.5px;
   font-weight: 600;
   color: #ffffff;
@@ -989,7 +989,7 @@
 
 .ng-footer-col a,
 .ng-footer-col span {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 15px;
   color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
@@ -1036,7 +1036,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 12.5px;
   color: rgba(255, 255, 255, 0.65);
   line-height: 1.5;
@@ -1058,7 +1058,7 @@
 }
 
 .ng-cookie-text {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 13px;
   line-height: 1.55;
   color: #1f2937;
@@ -1083,7 +1083,7 @@
 }
 
 .ng-cookie-btn-outline {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   padding: 10px 12px;
   font-size: 13px;
   font-weight: 500;
@@ -1099,7 +1099,7 @@
 }
 
 .ng-cookie-btn-solid {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   padding: 10px 12px;
   font-size: 13px;
   font-weight: 500;
@@ -1277,7 +1277,7 @@
 }
 
 .ng-modal-sub {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 14.5px;
   color: #6B7280;
   margin-bottom: 24px;
@@ -1294,7 +1294,7 @@
   padding: 11px 14px;
   border-radius: 8px;
   border: 1px solid #d1d5db;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 14.5px;
   color: #111827;
   background-color: #ffffff;
@@ -1320,7 +1320,7 @@
 }
 
 .ng-modal-submit {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   width: 100%;
   padding: 13px 20px;
   border-radius: 8px;

@@ -329,7 +329,7 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 style={{
-                  fontFamily: "'DM Sans', sans-serif",
+                  fontFamily: "'Outfit', sans-serif",
                   fontSize: '26px',
                   fontWeight: 700,
                   letterSpacing: '0.14em',
@@ -863,7 +863,7 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
 
           <div className="ng-investor-cta-bar">
             <span className="ng-investor-cta-text">
-              Interested in partnering, investing, or requesting our group overview?
+              Plus Jakarta Sansested in partnering, investing, or requesting our group overview?
             </span>
             <a href="mailto:contact@nubiracreation.com" className="ng-btn-primary">
               <span>Investor Inquiries</span>
