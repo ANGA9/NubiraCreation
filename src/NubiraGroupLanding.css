@@ -1,6 +1,6 @@
 /* Nubira Group Landing Page Styles */
 .ng-page {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #111827;
   background-color: #ffffff;
   min-height: 100vh;
@@ -12,39 +12,56 @@
 .ng-container {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 28px;
   width: 100%;
   box-sizing: border-box;
 }
 
-/* NAVBAR */
+/* NAVBAR (Spark-inspired clean bar + scroll progress) */
 .ng-navbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid #f1f3f6;
-  padding: 18px 0;
+  padding: 16px 0;
+  transition: padding 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ng-navbar.scrolled {
+  padding: 12px 0;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+.ng-scroll-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #13214E, #3154FE);
+  transform-origin: 0%;
 }
 
 .ng-nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
 }
 
 .ng-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-decoration: none;
   cursor: pointer;
 }
 
 .ng-logo-n {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,17 +74,17 @@
 }
 
 .ng-logo-ubira {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 2.5px;
-  color: #2563EB;
+  color: #13214E;
 }
 
 .ng-logo-group {
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 3px;
-  color: #1F2937;
+  color: #6B7280;
   margin-top: 2px;
 }
 
@@ -80,110 +97,287 @@
 .ng-nav-link {
   font-size: 14px;
   font-weight: 500;
-  color: #4B5563;
+  color: #374151;
   text-decoration: none;
   transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   position: relative;
-  padding-bottom: 4px;
+  padding: 4px 0;
 }
 
 .ng-nav-link:hover {
-  color: #2563EB;
+  color: #13214E;
 }
 
-.ng-nav-link.active {
-  color: #111827;
-  font-weight: 600;
+.ng-nav-dropdown-wrap {
+  position: relative;
 }
 
-.ng-nav-link.active::after {
-  content: '';
+.ng-nav-dropdown {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background-color: #111827;
+  top: 100%;
+  left: -12px;
+  margin-top: 10px;
+  width: 220px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: all 0.2s ease;
+  z-index: 60;
+}
+
+.ng-nav-dropdown-wrap:hover .ng-nav-dropdown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.ng-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #374151;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.ng-dropdown-item:hover {
+  background-color: #f3f4f6;
+  color: #13214E;
+}
+
+.ng-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ng-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #13214E;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.ng-btn-outline:hover {
+  border-color: #13214E;
+  background-color: #f9fafb;
 }
 
 .ng-contact-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 18px;
-  border-radius: 9999px;
-  border: 1px solid #1F2937;
-  font-size: 13px;
-  font-weight: 500;
-  color: #1F2937;
+  padding: 9px 20px;
+  border-radius: 8px;
+  background-color: #13214E;
+  border: 1px solid #13214E;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
   text-decoration: none;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
 .ng-contact-btn:hover {
-  background-color: #1F2937;
-  color: #ffffff;
+  background-color: #1e3375;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(19, 33, 78, 0.2);
 }
 
-/* HERO */
+@media (max-width: 900px) {
+  .ng-nav-links {
+    display: none;
+  }
+}
+
+/* HERO (Spark Split Layout + Eternal Cursor Grid) */
 .ng-hero {
   position: relative;
-  padding: 100px 0 120px;
-  text-align: center;
+  padding: 64px 0 80px;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  background: radial-gradient(circle at 10% 20%, rgba(186, 230, 253, 0.45) 0%, transparent 45%),
-              radial-gradient(circle at 90% 70%, rgba(191, 219, 254, 0.5) 0%, transparent 45%);
+  background-color: #ffffff;
 }
 
-.ng-hero-content {
-  max-width: 840px;
-  margin: 0 auto;
+.ng-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(19, 33, 78, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(19, 33, 78, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ng-hero-grid-glow {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(49, 84, 254, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(49, 84, 254, 0.22) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ng-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .ng-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+.ng-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .ng-hero-title {
-  font-size: clamp(44px, 6.5vw, 76px);
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  color: #3154FE;
-  margin-bottom: 20px;
-  line-height: 1.05;
-}
-
-.ng-hero-subtitle {
-  font-size: clamp(22px, 3vw, 32px);
-  font-weight: 700;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(48px, 5.8vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   color: #111827;
-  margin-bottom: 18px;
-  letter-spacing: -0.5px;
+  margin-bottom: 22px;
+  line-height: 1.03;
 }
 
 .ng-hero-desc {
-  font-size: 18px;
+  font-size: clamp(16px, 1.5vw, 19px);
   color: #4B5563;
-  line-height: 1.6;
-  max-width: 620px;
-  margin: 0 auto 36px;
+  line-height: 1.55;
+  max-width: 480px;
+  margin: 0 0 32px;
+  font-weight: 400;
 }
 
 .ng-btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 28px;
-  border-radius: 9999px;
-  background-color: #3052FF;
+  padding: 13px 26px;
+  border-radius: 8px;
+  background-color: #13214E;
   color: #ffffff;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(48, 82, 255, 0.3);
+  box-shadow: 0 4px 14px rgba(19, 33, 78, 0.2);
   transition: all 0.25s ease;
 }
 
 .ng-btn-primary:hover {
-  background-color: #1E40EE;
+  background-color: #1e3375;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(48, 82, 255, 0.4);
+  box-shadow: 0 8px 22px rgba(19, 33, 78, 0.28);
+}
+
+.ng-scroll-cue {
+  margin-top: 56px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.ng-scroll-cue:hover {
+  border-color: #13214E;
+  color: #13214E;
+  transform: translateY(2px);
+}
+
+/* Right: 3-Card Asymmetric Collage (Empty Placeholder Boxes for Future Images) */
+.ng-hero-collage {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.ng-collage-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ng-collage-box {
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f8fafc 0%, #eef2ff 100%);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.ng-collage-box-main {
+  aspect-ratio: 4 / 4.2;
+}
+
+.ng-collage-box-small {
+  aspect-ratio: 16 / 10;
+  width: 78%;
+  align-self: flex-end;
+}
+
+.ng-collage-box-tall {
+  aspect-ratio: 3 / 4.2;
+}
+
+.ng-collage-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
 /* SECTION 2: PORTFOLIO OF BRANDS */
