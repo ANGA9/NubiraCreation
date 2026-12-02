@@ -39,7 +39,40 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
 
           <nav className="ng-nav-links">
             <a href="/" onClick={goHome} className="ng-nav-link">Home</a>
-            <a href="/" onClick={goHome} className="ng-nav-link">Portfolio</a>
+            <div className="ng-nav-dropdown-wrap">
+              <a href="/" onClick={goHome} className="ng-nav-link">
+                <span>Portfolio</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </a>
+              <div className="ng-nav-dropdown">
+                <a href="https://riksho.com" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>Riksho</span>
+                  <span>↗</span>
+                </a>
+                <a href="https://zigza.in" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>Zigza</span>
+                  <span>↗</span>
+                </a>
+                <a href="https://dusmint.com" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>Dusmint</span>
+                  <span>↗</span>
+                </a>
+                <a href="https://gargisaha.com" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>House of Gargi</span>
+                  <span>↗</span>
+                </a>
+                <a href="https://anga9.com" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>Anga9</span>
+                  <span>↗</span>
+                </a>
+                <a href="/nubira-creation" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>Nubira Creation</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
             <a href="/" onClick={goHome} className="ng-nav-link">About</a>
             <a href="/" onClick={goHome} className="ng-nav-link">Values</a>
             <a href="/" onClick={goHome} className="ng-nav-link">Investors</a>
@@ -95,24 +128,24 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gridTemplateColumns: '1.35fr 0.85fr',
               gap: '40px',
-              alignItems: 'stretch',
-              maxWidth: '1080px',
+              alignItems: 'start',
+              maxWidth: '1200px',
               margin: '0 auto',
             }}
           >
-            {/* Left: Clean Minimal Form Card */}
+            {/* Left: Big, Sharp-Edged Form Card (No Shadows) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08 }}
               style={{
                 backgroundColor: '#ffffff',
-                border: '1px solid #e5e7eb',
-                borderRadius: '16px',
-                padding: '32px',
-                boxShadow: '0 8px 28px rgba(15, 23, 42, 0.04)',
+                border: '1px solid #d1d5db',
+                borderRadius: '4px',
+                padding: '36px',
+                boxShadow: 'none',
               }}
             >
               {sent ? (
@@ -212,16 +245,16 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
               )}
             </motion.div>
 
-            {/* Right: Minimal Visual Frame */}
+            {/* Right: Smaller Sharp Visual Frame */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16 }}
               style={{
-                borderRadius: '16px',
+                borderRadius: '4px',
                 overflow: 'hidden',
-                border: '1px solid #e5e7eb',
-                minHeight: '360px',
+                border: '1px solid #d1d5db',
+                height: '340px',
                 backgroundColor: '#f8fafc',
               }}
             >

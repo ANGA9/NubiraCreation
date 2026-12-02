@@ -101,6 +101,26 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
     }
     return true
   })
+  const [showCookiePrefs, setShowCookiePrefs] = useState(false)
+  const [analyticsConsent, setAnalyticsConsent] = useState(true)
+
+  // Preload all 8 hero images on mount for instant transitions
+  useEffect(() => {
+    const heroImgs = [
+      hero1Factory,
+      hero2Qc,
+      hero3Handloom,
+      hero4Craft,
+      hero5Delivery,
+      hero6Auto,
+      hero7Retailer,
+      hero8Community,
+    ]
+    heroImgs.forEach((src) => {
+      const img = new Image()
+      img.src = src
+    })
+  }, [])
 
   const trackRef = useRef<HTMLDivElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
@@ -152,9 +172,16 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
     return () => unsubscribe()
   }, [scrollY])
 
-  const handleCookieChoice = (choice: 'accepted' | 'declined') => {
-    localStorage.setItem('nubira_cookie_consent', choice)
+  const handleCookieChoice = (choice: 'accepted' | 'declined' | 'custom', analytics = false) => {
+    const payload = {
+      essential: true,
+      analytics: choice === 'accepted' ? true : choice === 'declined' ? false : analytics,
+      timestamp: new Date().toISOString(),
+    }
+    localStorage.setItem('nubira_cookie_consent', JSON.stringify(payload))
+    document.cookie = `nubira_consent=${choice}; path=/; max-age=31536000; SameSite=Lax`
     setShowCookie(false)
+    setShowCookiePrefs(false)
   }
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -929,34 +956,74 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
       {/* COOKIE CONSENT BANNER (Bottom-Left) */}
       {showCookie && (
         <div className="ng-cookie-banner" role="dialog" aria-label="Cookie consent">
-          <p className="ng-cookie-text">
-            We use essential cookies to make our site work. With your consent, we may also use non-essential cookies to improve user experience and analyse website traffic. By clicking &apos;Accept&apos;, you agree to our website&apos;s cookie use as described in our{' '}
-            <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>Cookie Policy</a> and{' '}
-            <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>Privacy Policy</a>. You can change your cookie settings at any time by clicking &ldquo;<button type="button" onClick={() => handleCookieChoice('accepted')}>Preferences</button>&rdquo;.
-          </p>
-          <div className="ng-cookie-actions">
-            <button
-              type="button"
-              className="ng-cookie-btn-outline"
-              onClick={() => handleCookieChoice('accepted')}
-            >
-              Preferences
-            </button>
-            <button
-              type="button"
-              className="ng-cookie-btn-solid"
-              onClick={() => handleCookieChoice('declined')}
-            >
-              Decline
-            </button>
-            <button
-              type="button"
-              className="ng-cookie-btn-solid"
-              onClick={() => handleCookieChoice('accepted')}
-            >
-              Accept
-            </button>
-          </div>
+          {showCookiePrefs ? (
+            <div>
+              <p className="ng-cookie-text" style={{ fontWeight: 600, marginBottom: '12px' }}>
+                Cookie Preferences
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px', fontSize: '13px', color: '#374151' }}>
+                <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span>Essential Cookies (Always active)</span>
+                  <input type="checkbox" checked disabled />
+                </label>
+                <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}>
+                  <span>Analytics &amp; Experience Cookies</span>
+                  <input
+                    type="checkbox"
+                    checked={analyticsConsent}
+                    onChange={(e) => setAnalyticsConsent(e.target.checked)}
+                  />
+                </label>
+              </div>
+              <div className="ng-cookie-actions" style={{ gridTemplateColumns: '1fr 1fr' }}>
+                <button
+                  type="button"
+                  className="ng-cookie-btn-outline"
+                  onClick={() => setShowCookiePrefs(false)}
+                >
+                  Back
+                </button>
+                <button
+                  type="button"
+                  className="ng-cookie-btn-solid"
+                  onClick={() => handleCookieChoice('custom', analyticsConsent)}
+                >
+                  Save Preferences
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <p className="ng-cookie-text">
+                We use essential cookies to make our site work. With your consent, we may also use non-essential cookies to improve user experience and analyse website traffic. By clicking &apos;Accept&apos;, you agree to our website&apos;s cookie use as described in our{' '}
+                <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>Cookie Policy</a> and{' '}
+                <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>Privacy Policy</a>. You can change your cookie settings at any time by clicking &ldquo;<button type="button" onClick={() => setShowCookiePrefs(true)}>Preferences</button>&rdquo;.
+              </p>
+              <div className="ng-cookie-actions">
+                <button
+                  type="button"
+                  className="ng-cookie-btn-outline"
+                  onClick={() => setShowCookiePrefs(true)}
+                >
+                  Preferences
+                </button>
+                <button
+                  type="button"
+                  className="ng-cookie-btn-solid"
+                  onClick={() => handleCookieChoice('declined')}
+                >
+                  Decline
+                </button>
+                <button
+                  type="button"
+                  className="ng-cookie-btn-solid"
+                  onClick={() => handleCookieChoice('accepted')}
+                >
+                  Accept
+                </button>
+              </div>
+            </>
+          )}
         </div>
       )}
     </div>
