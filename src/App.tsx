@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import NubiraGroupLanding from './NubiraGroupLanding'
 import NubiraCreationApparel from './NubiraCreationApparel'
+import ContactPage from './ContactPage'
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(() => {
@@ -9,6 +10,9 @@ export default function App() {
       const hash = window.location.hash.toLowerCase()
       if (path.includes('nubira-creation') || hash.includes('nubira-creation')) {
         return '/nubira-creation'
+      }
+      if (path.includes('contact')) {
+        return '/contact'
       }
     }
     return '/'
@@ -20,6 +24,8 @@ export default function App() {
       const hash = window.location.hash.toLowerCase()
       if (path.includes('nubira-creation') || hash.includes('nubira-creation')) {
         setCurrentPath('/nubira-creation')
+      } else if (path.includes('contact')) {
+        setCurrentPath('/contact')
       } else {
         setCurrentPath('/')
       }
@@ -44,7 +50,11 @@ export default function App() {
     return <NubiraCreationApparel />
   }
 
+  if (currentPath === '/contact') {
+    return <ContactPage onNavigate={navigateTo} />
+  }
+
   return (
-    <NubiraGroupLanding onNavigateToCreation={() => navigateTo('/nubira-creation')} />
+    <NubiraGroupLanding onNavigateToContact={() => navigateTo('/contact')} />
   )
 }

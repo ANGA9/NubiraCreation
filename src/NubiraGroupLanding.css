@@ -1220,3 +1220,120 @@
     padding: 18px;
   }
 }
+
+/* MINIMAL CONTACT MODAL */
+.ng-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ng-modal-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  width: 100%;
+  max-width: 500px;
+  padding: 32px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.ng-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  color: #4B5563;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ng-modal-close:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.ng-modal-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.ng-modal-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px;
+  color: #6B7280;
+  margin-bottom: 24px;
+}
+
+.ng-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ng-field {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px;
+  color: #111827;
+  background-color: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.ng-field:focus {
+  border-color: #13214E;
+}
+
+.ng-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .ng-field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ng-modal-submit {
+  font-family: 'DM Sans', sans-serif;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 8px;
+  background-color: #13214E;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.ng-modal-submit:hover {
+  background-color: #1e3375;
+}

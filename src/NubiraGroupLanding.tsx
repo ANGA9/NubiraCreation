@@ -23,7 +23,7 @@ import hero7Retailer from './assets/images/hero/hero_7_retailer.jpg'
 import hero8Community from './assets/images/hero/hero_8_community.jpg'
 
 interface NubiraGroupLandingProps {
-  onNavigateToCreation?: () => void
+  onNavigateToContact?: () => void
 }
 
 type HeroPhotoItem = {
@@ -88,7 +88,7 @@ const HERO_STEPS: HeroPhotoItem[][] = [
   ],
 ]
 
-export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroupLandingProps) {
+export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupLandingProps) {
   const { scrollY } = useScroll()
   const [isScrolled, setIsScrolled] = useState(false)
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
@@ -224,16 +224,6 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       contain: true,
     },
   ]
-
-  const handleCreationClick = (e: React.MouseEvent) => {
-    e.preventDefault()
-    if (onNavigateToCreation) {
-      onNavigateToCreation()
-    } else {
-      window.history.pushState({}, '', '/nubira-creation')
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    }
-  }
 
   const scrollToSection = (e: React.MouseEvent, id?: string) => {
     e.preventDefault()
@@ -383,12 +373,21 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
 
           {/* Right Actions */}
           <div className="ng-nav-actions">
-            <a href="/nubira-creation" onClick={handleCreationClick} className="ng-btn-outline">
-              Nubira Creation
-            </a>
-            <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="ng-contact-btn">
+            <button
+              type="button"
+              onClick={() => {
+                if (onNavigateToContact) {
+                  onNavigateToContact()
+                } else {
+                  window.history.pushState({}, '', '/contact')
+                  window.dispatchEvent(new PopStateEvent('popstate'))
+                }
+              }}
+              className="ng-contact-btn"
+              style={{ cursor: 'pointer' }}
+            >
               <span>Contact</span>
-            </a>
+            </button>
           </div>
         </div>
       </header>
@@ -960,6 +959,121 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
           </div>
         </div>
       )}
+      {/* MINIMAL CONTACT MODAL */}
+      <AnimatePresence>
+        {showContactModal && (
+          <motion.div
+            className="ng-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowContactModal(false)}
+          >
+            <motion.div
+              className="ng-modal-card"
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="ng-modal-close"
+                aria-label="Close contact form"
+                onClick={() => setShowContactModal(false)}
+              >
+                ✕
+              </button>
+
+              <h3 className="ng-modal-title">Get in touch</h3>
+              <p className="ng-modal-sub">
+                Select a company and send us your inquiry directly.
+              </p>
+
+              {contactSent ? (
+                <div style={{ padding: '24px 0', textAlign: 'center' }}>
+                  <p style={{ fontSize: '16px', fontWeight: 600, color: '#13214E', marginBottom: '8px' }}>
+                    Your email client is ready.
+                  </p>
+                  <p style={{ fontSize: '14px', color: '#6B7280' }}>
+                    Send the drafted message to contact@nubiracreation.com.
+                  </p>
+                </div>
+              ) : (
+                <form
+                  className="ng-modal-form"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    const subject = encodeURIComponent(`[${contactForm.company}] Inquiry from ${contactForm.name}`)
+                    const body = encodeURIComponent(
+                      `Company: ${contactForm.company}\nName: ${contactForm.name}\nPhone: ${contactForm.phone}\nEmail: ${contactForm.email}\n\nQuery:\n${contactForm.query}`
+                    )
+                    window.location.href = `mailto:contact@nubiracreation.com?subject=${subject}&body=${body}`
+                    setContactSent(true)
+                  }}
+                >
+                  <select
+                    className="ng-field"
+                    value={contactForm.company}
+                    onChange={(e) => setContactForm({ ...contactForm, company: e.target.value })}
+                    aria-label="Select company"
+                  >
+                    <option value="The Nubira Group">The Nubira Group</option>
+                    <option value="Riksho">Riksho</option>
+                    <option value="Zigza">Zigza</option>
+                    <option value="Dusmint">Dusmint</option>
+                    <option value="House of Gargi">House of Gargi</option>
+                    <option value="Anga9">Anga9</option>
+                    <option value="Nubira Creation">Nubira Creation</option>
+                  </select>
+
+                  <div className="ng-field-row">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Your name"
+                      className="ng-field"
+                      value={contactForm.name}
+                      onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                    />
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Phone number"
+                      className="ng-field"
+                      value={contactForm.phone}
+                      onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
+                    />
+                  </div>
+
+                  <input
+                    type="email"
+                    required
+                    placeholder="Email address"
+                    className="ng-field"
+                    value={contactForm.email}
+                    onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                  />
+
+                  <textarea
+                    required
+                    rows={4}
+                    placeholder="Detailed query"
+                    className="ng-field"
+                    value={contactForm.query}
+                    onChange={(e) => setContactForm({ ...contactForm, query: e.target.value })}
+                  />
+
+                  <button type="submit" className="ng-modal-submit">
+                    Send
+                  </button>
+                </form>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

@@ -1,0 +1,297 @@
+import React, { useState } from 'react'
+import { motion } from 'framer-motion'
+import './NubiraGroupLanding.css'
+import nubiraGroupLogo from './assets/images/nubira-group-logo.png'
+import nubiraGroupLogoWhite from './assets/images/nubira-group-logo-white.png'
+import handshakeImg from './assets/images/handshake.png'
+
+interface ContactPageProps {
+  onNavigate: (path: string) => void
+}
+
+export default function ContactPage({ onNavigate }: ContactPageProps) {
+  const [sent, setSent] = useState(false)
+  const [form, setForm] = useState({
+    company: 'The Nubira Group',
+    name: '',
+    email: '',
+    phone: '',
+    query: '',
+  })
+
+  const goHome = (e: React.MouseEvent) => {
+    e.preventDefault()
+    onNavigate('/')
+  }
+
+  return (
+    <div className="ng-page">
+      {/* NAVBAR */}
+      <header className="ng-navbar">
+        <div className="ng-container ng-nav-inner">
+          <a href="/" onClick={goHome} className="ng-logo">
+            <img
+              src={nubiraGroupLogo}
+              alt="The Nubira Group"
+              style={{ height: '44px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }}
+            />
+          </a>
+
+          <nav className="ng-nav-links">
+            <a href="/" onClick={goHome} className="ng-nav-link">Home</a>
+            <a href="/" onClick={goHome} className="ng-nav-link">Portfolio</a>
+            <a href="/" onClick={goHome} className="ng-nav-link">About</a>
+            <a href="/" onClick={goHome} className="ng-nav-link">Values</a>
+            <a href="/" onClick={goHome} className="ng-nav-link">Investors</a>
+          </nav>
+
+          <div className="ng-nav-actions">
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="ng-contact-btn"
+              style={{ cursor: 'pointer' }}
+            >
+              <span>Contact</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* CONTACT PAGE BODY */}
+      <main style={{ flex: 1, padding: '72px 0 96px' }}>
+        <div className="ng-container">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 56px' }}
+          >
+            <h1
+              style={{
+                fontFamily: "'Newsreader', Georgia, serif",
+                fontSize: 'clamp(38px, 4.5vw, 56px)',
+                fontWeight: 400,
+                color: '#1f242d',
+                letterSpacing: '-0.02em',
+                marginBottom: '14px',
+                lineHeight: 1.08,
+              }}
+            >
+              We’d love to hear from you!
+            </h1>
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: '18px',
+                color: '#4B5563',
+                lineHeight: 1.55,
+              }}
+            >
+              Have questions, partnership ideas, or inquiries? Reach out and we’ll respond shortly.
+            </p>
+          </motion.div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '40px',
+              alignItems: 'stretch',
+              maxWidth: '1080px',
+              margin: '0 auto',
+            }}
+          >
+            {/* Left: Clean Minimal Form Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              style={{
+                backgroundColor: '#ffffff',
+                border: '1px solid #e5e7eb',
+                borderRadius: '16px',
+                padding: '32px',
+                boxShadow: '0 8px 28px rgba(15, 23, 42, 0.04)',
+              }}
+            >
+              {sent ? (
+                <div style={{ padding: '48px 16px', textAlign: 'center' }}>
+                  <h3
+                    style={{
+                      fontFamily: "'Newsreader', Georgia, serif",
+                      fontSize: '28px',
+                      color: '#13214E',
+                      marginBottom: '10px',
+                    }}
+                  >
+                    Email drafted
+                  </h3>
+                  <p style={{ fontSize: '15px', color: '#4B5563', marginBottom: '24px' }}>
+                    Your message for <strong>{form.company}</strong> is ready to send to{' '}
+                    <strong>contact@nubiracreation.com</strong>.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSent(false)}
+                    className="ng-btn-primary"
+                    style={{ border: 'none', cursor: 'pointer' }}
+                  >
+                    Send another message
+                  </button>
+                </div>
+              ) : (
+                <form
+                  className="ng-modal-form"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    const subject = encodeURIComponent(`[${form.company}] Inquiry from ${form.name}`)
+                    const body = encodeURIComponent(
+                      `Company: ${form.company}\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\n\nQuery:\n${form.query}`
+                    )
+                    window.location.href = `mailto:contact@nubiracreation.com?subject=${subject}&body=${body}`
+                    setSent(true)
+                  }}
+                >
+                  <select
+                    className="ng-field"
+                    value={form.company}
+                    onChange={(e) => setForm({ ...form, company: e.target.value })}
+                    aria-label="Select company"
+                  >
+                    <option value="The Nubira Group">The Nubira Group</option>
+                    <option value="Riksho">Riksho</option>
+                    <option value="Zigza">Zigza</option>
+                    <option value="Dusmint">Dusmint</option>
+                    <option value="House of Gargi">House of Gargi</option>
+                    <option value="Anga9">Anga9</option>
+                    <option value="Nubira Creation">Nubira Creation</option>
+                  </select>
+
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    className="ng-field"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  />
+
+                  <div className="ng-field-row">
+                    <input
+                      type="email"
+                      required
+                      placeholder="Your email"
+                      className="ng-field"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    />
+                    <input
+                      type="tel"
+                      required
+                      placeholder="+91 Phone number"
+                      className="ng-field"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    />
+                  </div>
+
+                  <textarea
+                    required
+                    rows={5}
+                    placeholder="Detailed query"
+                    className="ng-field"
+                    value={form.query}
+                    onChange={(e) => setForm({ ...form, query: e.target.value })}
+                  />
+
+                  <button type="submit" className="ng-modal-submit">
+                    Send
+                  </button>
+                </form>
+              )}
+            </motion.div>
+
+            {/* Right: Minimal Visual Frame */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16 }}
+              style={{
+                borderRadius: '16px',
+                overflow: 'hidden',
+                border: '1px solid #e5e7eb',
+                minHeight: '360px',
+                backgroundColor: '#f8fafc',
+              }}
+            >
+              <img
+                src={handshakeImg}
+                alt="The Nubira Group"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </motion.div>
+          </div>
+        </div>
+      </main>
+
+      {/* FOOTER */}
+      <div className="ng-footer-wrap">
+        <footer className="ng-footer">
+          <div className="ng-container">
+            <div className="ng-footer-top">
+              <div className="ng-footer-brand-col">
+                <a href="/" onClick={goHome}>
+                  <img
+                    src={nubiraGroupLogoWhite}
+                    alt="The Nubira Group"
+                    className="ng-footer-logo"
+                  />
+                </a>
+                <p className="ng-footer-tagline">
+                  Stay connected with The Nubira Group’s latest updates
+                </p>
+              </div>
+
+              <div className="ng-footer-col">
+                <h4>Our Brands</h4>
+                <ul>
+                  <li><a href="https://riksho.com" target="_blank" rel="noopener noreferrer">Riksho</a></li>
+                  <li><a href="https://zigza.in" target="_blank" rel="noopener noreferrer">Zigza</a></li>
+                  <li><a href="https://dusmint.com" target="_blank" rel="noopener noreferrer">Dusmint</a></li>
+                  <li><a href="https://gargisaha.com" target="_blank" rel="noopener noreferrer">House of Gargi</a></li>
+                  <li><a href="https://anga9.com" target="_blank" rel="noopener noreferrer">Anga9</a></li>
+                  <li><a href="/nubira-creation" target="_blank" rel="noopener noreferrer">Nubira Creation</a></li>
+                </ul>
+              </div>
+
+              <div className="ng-footer-col">
+                <h4>Group</h4>
+                <ul>
+                  <li><a href="/" onClick={goHome}>Home</a></li>
+                  <li><a href="mailto:contact@nubiracreation.com">Contact Us</a></li>
+                </ul>
+              </div>
+
+              <div className="ng-footer-col">
+                <h4>Connect</h4>
+                <ul>
+                  <li><a href="mailto:contact@nubiracreation.com">contact@nubiracreation.com</a></li>
+                  <li><span>Kolkata, West Bengal</span></li>
+                  <li><span>India</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="ng-footer-divider" />
+
+            <div className="ng-footer-bottom">
+              <span>© 2026 The Nubira Group. All rights reserved.</span>
+              <span>Building everyday platforms for the real India.</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  )
+}
