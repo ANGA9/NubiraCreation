@@ -103,13 +103,13 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
       </header>
 
       {/* CONTACT PAGE BODY */}
-      <main style={{ flex: 1, padding: '72px 0 96px' }}>
+      <main className="ng-contact-main">
         <div className="ng-container">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 56px' }}
+            style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 44px' }}
           >
             <h1
               style={{
@@ -136,28 +136,13 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
             </p>
           </motion.div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1.35fr 0.85fr',
-              gap: '40px',
-              alignItems: 'start',
-              maxWidth: '1200px',
-              margin: '0 auto',
-            }}
-          >
+          <div className="ng-contact-grid">
             {/* Left: Big, Sharp-Edged Form Card (No Shadows) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08 }}
-              style={{
-                backgroundColor: '#ffffff',
-                border: '1px solid #d1d5db',
-                borderRadius: '4px',
-                padding: '36px',
-                boxShadow: 'none',
-              }}
+              className="ng-contact-form-card"
             >
               {sent ? (
                 <div style={{ padding: '48px 16px', textAlign: 'center' }}>
@@ -272,23 +257,10 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                               <button
                                 key={c}
                                 type="button"
+                                className={`ng-company-option ${active ? 'active' : ''}`}
                                 onClick={() => {
                                   setForm({ ...form, company: c })
                                   setCompanyOpen(false)
-                                }}
-                                style={{
-                                  width: '100%',
-                                  textAlign: 'left',
-                                  padding: '9px 12px',
-                                  borderRadius: '3px',
-                                  border: 'none',
-                                  backgroundColor: active ? '#13214E' : 'transparent',
-                                  color: active ? '#ffffff' : '#111827',
-                                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                  fontSize: '14.5px',
-                                  fontWeight: active ? 600 : 400,
-                                  cursor: 'pointer',
-                                  display: 'block',
                                 }}
                               >
                                 {c}
@@ -430,18 +402,12 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
               )}
             </motion.div>
 
-            {/* Right: Sharp Visual Frame matching form height */}
+            {/* Right: Sharp Visual Frame matching form height (hidden on mobile) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16 }}
-              style={{
-                borderRadius: '4px',
-                overflow: 'hidden',
-                border: '1px solid #d1d5db',
-                height: '520px',
-                backgroundColor: '#f8fafc',
-              }}
+              className="ng-contact-visual"
             >
               <img
                 src={contactVisualImg}
@@ -469,6 +435,23 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 <p className="ng-footer-tagline">
                   Stay connected with The Nubira Group’s latest updates
                 </p>
+                <form
+                  className="ng-footer-form"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                  }}
+                >
+                  <input
+                    type="email"
+                    placeholder="Email address"
+                    aria-label="Email address"
+                    className="ng-footer-input"
+                    required
+                  />
+                  <button type="submit" className="ng-footer-submit">
+                    Submit
+                  </button>
+                </form>
               </div>
 
               <div className="ng-footer-col">
@@ -486,7 +469,9 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
               <div className="ng-footer-col">
                 <h4>Group</h4>
                 <ul>
-                  <li><a href="/" onClick={goHome}>Home</a></li>
+                  <li><a href="/" onClick={goHome}>About Us</a></li>
+                  <li><a href="/" onClick={goHome}>Shared Values</a></li>
+                  <li><a href="/" onClick={goHome}>Investors</a></li>
                   <li><a href="mailto:contact@nubiracreation.com">Contact Us</a></li>
                 </ul>
               </div>
@@ -496,7 +481,6 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 <ul>
                   <li><a href="mailto:contact@nubiracreation.com">contact@nubiracreation.com</a></li>
                   <li><span>Kolkata, West Bengal</span></li>
-                  <li><span>India</span></li>
                 </ul>
               </div>
             </div>

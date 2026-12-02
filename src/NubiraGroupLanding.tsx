@@ -940,7 +940,6 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
                 <ul>
                   <li><a href="mailto:contact@nubiracreation.com">contact@nubiracreation.com</a></li>
                   <li><span>Kolkata, West Bengal</span></li>
-                  <li><span>India</span></li>
                 </ul>
               </div>
             </div>
