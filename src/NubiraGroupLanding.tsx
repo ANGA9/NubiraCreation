@@ -92,6 +92,12 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
   const [isScrolled, setIsScrolled] = useState(false)
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
   const [stepIndex, setStepIndex] = useState(0)
+  const [showCookie, setShowCookie] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return !localStorage.getItem('nubira_cookie_consent')
+    }
+    return true
+  })
 
   const trackRef = useRef<HTMLDivElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
@@ -133,6 +139,11 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
     })
     return () => unsubscribe()
   }, [scrollY])
+
+  const handleCookieChoice = (choice: 'accepted' | 'declined') => {
+    localStorage.setItem('nubira_cookie_consent', choice)
+    setShowCookie(false)
+  }
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -209,6 +220,19 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
     } else {
       window.history.pushState({}, '', '/nubira-creation')
       window.dispatchEvent(new PopStateEvent('popstate'))
+    }
+  }
+
+  const scrollToSection = (e: React.MouseEvent, id?: string) => {
+    e.preventDefault()
+    if (!id) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    const el = document.getElementById(id)
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 76
+      window.scrollTo({ top: y, behavior: 'smooth' })
     }
   }
 
@@ -348,20 +372,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                     width: item.width,
                     height: item.height,
                   }
-                  const scrollToSection = (e: React.MouseEvent, id?: string) => {
-    e.preventDefault()
-    if (!id) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-      return
-    }
-    const el = document.getElementById(id)
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - 76
-      window.scrollTo({ top: y, behavior: 'smooth' })
-    }
-  }
-
-  return (
+                  return (
                     <motion.div
                       key={item.id}
                       className="ng-free-slot"
@@ -396,7 +407,13 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       {/* SECTION 2: PORTFOLIO OF BRANDS (Horizontal Scrollable Track) */}
       <section id="brands" className="ng-brands-section">
         <div className="ng-container">
-          <div className="ng-section-header">
+          <motion.div
+            className="ng-section-header"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div>
               <h2 className="ng-section-title">A diverse portfolio of growing companies</h2>
               <p className="ng-section-subtitle">
@@ -429,7 +446,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                 </svg>
               </button>
             </div>
-          </div>
+          </motion.div>
 
           <div
             ref={trackRef}
@@ -471,7 +488,13 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       {/* SECTION 3: ABOUT */}
       <section id="about" className="ng-about-section">
         <div className="ng-container">
-          <div className="ng-section-header">
+          <motion.div
+            className="ng-section-header"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div>
               <h2 className="ng-section-title">Built to last, operated from the ground up</h2>
               <p className="ng-section-subtitle">
@@ -479,7 +502,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
               </p>
               <div className="ng-accent-bar"></div>
             </div>
-          </div>
+          </motion.div>
 
           <div className="ng-about-grid">
             <motion.div
@@ -557,7 +580,13 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       {/* SECTION 4: VALUES */}
       <section id="values" className="ng-values-section">
         <div className="ng-container">
-          <div className="ng-section-header">
+          <motion.div
+            className="ng-section-header"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div>
               <h2 className="ng-section-title">Different businesses. Shared values.</h2>
               <p className="ng-section-subtitle">
@@ -565,7 +594,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
               </p>
               <div className="ng-accent-bar"></div>
             </div>
-          </div>
+          </motion.div>
 
           <div className="ng-values-grid">
             <motion.div
@@ -657,7 +686,13 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       {/* SECTION 5: INVESTORS */}
       <section id="investors" className="ng-investors-section">
         <div className="ng-container">
-          <div className="ng-section-header">
+          <motion.div
+            className="ng-section-header"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div>
               <h2 className="ng-section-title">Built for enduring, multi-decade value</h2>
               <p className="ng-section-subtitle">
@@ -665,7 +700,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
               </p>
               <div className="ng-accent-bar"></div>
             </div>
-          </div>
+          </motion.div>
 
           <div className="ng-investors-grid">
             <motion.div
@@ -715,7 +750,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             <span className="ng-investor-cta-text">
               Interested in partnering, investing, or requesting our group overview?
             </span>
-            <a href="mailto:contact@nubiragroup.com" className="ng-btn-primary">
+            <a href="mailto:contact@nubiracreation.com" className="ng-btn-primary">
               <span>Investor Inquiries</span>
               <span>→</span>
             </a>
@@ -779,7 +814,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                   <li><a href="#about" onClick={(e) => scrollToSection(e, 'about')}>About Us</a></li>
                   <li><a href="#values" onClick={(e) => scrollToSection(e, 'values')}>Shared Values</a></li>
                   <li><a href="#investors" onClick={(e) => scrollToSection(e, 'investors')}>Investors</a></li>
-                  <li><a href="mailto:contact@nubiragroup.com">Contact Us</a></li>
+                  <li><a href="mailto:contact@nubiracreation.com">Contact Us</a></li>
                 </ul>
               </div>
 
@@ -787,25 +822,11 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
               <div className="ng-footer-col">
                 <h4>Connect</h4>
                 <ul>
-                  <li><a href="mailto:contact@nubiragroup.com">contact@nubiragroup.com</a></li>
+                  <li><a href="mailto:contact@nubiracreation.com">contact@nubiracreation.com</a></li>
                   <li><span>Kolkata, West Bengal</span></li>
                   <li><span>India</span></li>
                 </ul>
               </div>
-            </div>
-
-            <div className="ng-footer-socials">
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ng-footer-social-link"
-                aria-label="LinkedIn"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                </svg>
-              </a>
             </div>
 
             <div className="ng-footer-divider" />
@@ -817,6 +838,39 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
           </div>
         </footer>
       </div>
+      {/* COOKIE CONSENT BANNER (Bottom-Left) */}
+      {showCookie && (
+        <div className="ng-cookie-banner" role="dialog" aria-label="Cookie consent">
+          <p className="ng-cookie-text">
+            We use essential cookies to make our site work. With your consent, we may also use non-essential cookies to improve user experience and analyse website traffic. By clicking &apos;Accept&apos;, you agree to our website&apos;s cookie use as described in our{' '}
+            <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>Cookie Policy</a> and{' '}
+            <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>Privacy Policy</a>. You can change your cookie settings at any time by clicking &ldquo;<button type="button" onClick={() => handleCookieChoice('accepted')}>Preferences</button>&rdquo;.
+          </p>
+          <div className="ng-cookie-actions">
+            <button
+              type="button"
+              className="ng-cookie-btn-outline"
+              onClick={() => handleCookieChoice('accepted')}
+            >
+              Preferences
+            </button>
+            <button
+              type="button"
+              className="ng-cookie-btn-solid"
+              onClick={() => handleCookieChoice('declined')}
+            >
+              Decline
+            </button>
+            <button
+              type="button"
+              className="ng-cookie-btn-solid"
+              onClick={() => handleCookieChoice('accepted')}
+            >
+              Accept
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
