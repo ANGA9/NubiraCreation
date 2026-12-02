@@ -305,12 +305,12 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <h1 className="ng-hero-title">
-              Everyday commerce,<br />
-              mobility, and craft,<br />
-              powered by Nubira
+              Building platforms<br />
+              for the real India,<br />
+              every single day
             </h1>
             <p className="ng-hero-desc">
-              Six independent brands uniting B2B trade, factory intelligence, urban mobility, and artisanal fashion across India.
+              Six independent businesses empowering local merchants, factory floors, daily commuters, and regional artisans across India’s growing towns.
             </p>
             <a href="#brands" className="ng-btn-primary">
               <span>Explore Our Brands</span>

@@ -97,7 +97,7 @@
 }
 
 .ng-nav-link {
-  font-size: 15.5px;
+  font-size: 16.5px;
   font-weight: 500;
   color: #374151;
   text-decoration: none;
@@ -106,7 +106,7 @@
   align-items: center;
   gap: 4px;
   position: relative;
-  padding: 4px 0;
+  padding: 6px 0;
 }
 
 .ng-nav-link:hover {
@@ -115,48 +115,52 @@
 
 .ng-nav-dropdown-wrap {
   position: relative;
+  padding-bottom: 10px;
+  margin-bottom: -10px;
 }
 
 .ng-nav-dropdown {
   position: absolute;
   top: 100%;
   left: -12px;
-  margin-top: 10px;
-  width: 220px;
+  width: 230px;
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   padding: 8px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(6px);
-  transition: all 0.2s ease;
+  transform: translateY(8px) scale(0.97);
+  transform-origin: top left;
+  transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 60;
 }
 
 .ng-nav-dropdown-wrap:hover .ng-nav-dropdown {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 .ng-dropdown-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
+  padding: 10px 14px;
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 500;
   color: #374151;
   text-decoration: none;
-  transition: background-color 0.15s, color 0.15s;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .ng-dropdown-item:hover {
-  background-color: #f3f4f6;
+  background-color: #eef2ff;
   color: #13214E;
+  transform: translateX(4px) scale(1.02);
+  box-shadow: 0 2px 8px rgba(19, 33, 78, 0.06);
 }
 
 .ng-nav-actions {
@@ -293,12 +297,12 @@
   font-family: 'DM Sans', sans-serif;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 13px 26px;
-  border-radius: 8px;
+  gap: 10px;
+  padding: 16px 32px;
+  border-radius: 10px;
   background-color: #13214E;
   color: #ffffff;
-  font-size: 14.5px;
+  font-size: 16.5px;
   font-weight: 500;
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(19, 33, 78, 0.2);

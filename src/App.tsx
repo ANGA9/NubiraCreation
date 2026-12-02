@@ -41,34 +41,7 @@ export default function App() {
   }
 
   if (currentPath === '/nubira-creation') {
-    return (
-      <div>
-        {/* Floating Quick Switcher to return to Group Home */}
-        <div
-          style={{
-            position: 'fixed',
-            top: '12px',
-            right: '16px',
-            zIndex: 9999,
-            backgroundColor: '#111827',
-            color: '#ffffff',
-            padding: '6px 14px',
-            borderRadius: '9999px',
-            fontSize: '12px',
-            fontWeight: 600,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.25)',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-          }}
-          onClick={() => navigateTo('/')}
-        >
-          <span>← The Nubira Group</span>
-        </div>
-        <NubiraCreationApparel />
-      </div>
-    )
+    return <NubiraCreationApparel />
   }
 
   return (
