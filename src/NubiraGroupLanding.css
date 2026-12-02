@@ -226,8 +226,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(19, 33, 78, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(19, 33, 78, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 0, 0, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.065) 1px, transparent 1px);
   background-size: 112px 76px;
   pointer-events: none;
   z-index: 0;
@@ -237,8 +237,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(49, 84, 254, 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(49, 84, 254, 0.22) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 0, 0, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.24) 1px, transparent 1px);
   background-size: 112px 76px;
   pointer-events: none;
   z-index: 0;
@@ -385,58 +385,70 @@
   border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
-/* SECTION 2: PORTFOLIO OF BRANDS */
+/* SECTION 2: PORTFOLIO OF BRANDS (Horizontal Scrollable Track) */
 .ng-brands-section {
-  padding: 90px 0 110px;
+  padding: 96px 0 110px;
   background-color: #ffffff;
+  border-top: 1px solid #f1f3f6;
 }
 
 .ng-section-header {
-  margin-bottom: 48px;
+  margin-bottom: 44px;
 }
 
 .ng-section-title {
-  font-size: clamp(26px, 3.5vw, 38px);
-  font-weight: 700;
-  color: #111827;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(32px, 3.8vw, 44px);
+  font-weight: 400;
+  color: #1f242d;
   margin-bottom: 12px;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 
 .ng-section-subtitle {
-  font-size: 16px;
-  color: #6B7280;
-  line-height: 1.5;
-  margin-bottom: 16px;
-  max-width: 780px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16.5px;
+  color: #4B5563;
+  line-height: 1.55;
+  margin-bottom: 18px;
+  max-width: 680px;
 }
 
 .ng-accent-bar {
-  width: 90px;
-  height: 4px;
-  background-color: #3052FF;
+  width: 72px;
+  height: 3px;
+  background-color: #13214E;
   border-radius: 2px;
 }
 
-.ng-brands-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+.ng-brands-track {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 20px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
-@media (max-width: 1024px) {
-  .ng-brands-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.ng-brands-track::-webkit-scrollbar {
+  height: 6px;
 }
 
-@media (max-width: 640px) {
-  .ng-brands-grid {
-    grid-template-columns: 1fr;
-  }
+.ng-brands-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ng-brands-track::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
 }
 
 .ng-brand-card {
+  flex: 0 0 360px;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   text-decoration: none;
@@ -444,22 +456,29 @@
   transition: transform 0.25s ease;
 }
 
+@media (max-width: 640px) {
+  .ng-brand-card {
+    flex: 0 0 300px;
+  }
+}
+
 .ng-brand-card:hover {
   transform: translateY(-4px);
 }
 
 .ng-brand-banner {
-  aspect-ratio: 414 / 289;
+  aspect-ratio: 16 / 11;
   border-radius: 16px;
   overflow: hidden;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  margin-bottom: 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   transition: box-shadow 0.25s ease;
-  background-color: #f8fafc;
+  background-color: #ffffff;
 }
 
 .ng-brand-card:hover .ng-brand-banner {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
 }
 
 .ng-brand-img {
@@ -467,7 +486,16 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  border-radius: 16px;
+}
+
+.ng-brand-img-contain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 28px;
+  box-sizing: border-box;
+  display: block;
+  background-color: #ffffff;
 }
 
 .ng-brand-info {
@@ -476,40 +504,35 @@
   flex-grow: 1;
 }
 
-.ng-brand-name {
-  font-size: 20px;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 8px;
-}
-
 .ng-brand-tagline {
-  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
   font-weight: 600;
-  color: #6B7280;
-  line-height: 1.4;
-  margin-bottom: 12px;
+  color: #111827;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
 }
 
 .ng-brand-desc {
-  font-size: 13.5px;
-  color: #9CA3AF;
-  line-height: 1.55;
-  margin-bottom: 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.5;
+  margin-bottom: 14px;
   flex-grow: 1;
 }
 
 .ng-brand-arrow {
-  color: #6B7280;
+  color: #13214E;
   font-size: 18px;
-  transition: transform 0.2s, color 0.2s;
+  transition: transform 0.2s;
   display: inline-flex;
   align-items: center;
 }
 
 .ng-brand-card:hover .ng-brand-arrow {
   transform: translateX(4px);
-  color: #3052FF;
 }
 
 /* SECTION 3: VISION & MISSION */
