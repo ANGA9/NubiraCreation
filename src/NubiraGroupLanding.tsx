@@ -11,139 +11,78 @@ import nubiraGroupLogo from './assets/images/nubira-group-logo.png'
 import dusmintImg from './assets/images/dusmint.jpg'
 import nubiraCreationImg from './assets/images/nubira-creation.jpg'
 
+import hero1Factory from './assets/images/hero/hero_1_factory.jpg'
+import hero2Qc from './assets/images/hero/hero_2_qc.jpg'
+import hero3Handloom from './assets/images/hero/hero_3_handloom.jpg'
+import hero4Craft from './assets/images/hero/hero_4_craft.jpg'
+import hero5Delivery from './assets/images/hero/hero_5_delivery.jpg'
+import hero6Auto from './assets/images/hero/hero_6_auto.jpg'
+import hero7Retailer from './assets/images/hero/hero_7_retailer.jpg'
+import hero8Community from './assets/images/hero/hero_8_community.jpg'
+
 interface NubiraGroupLandingProps {
   onNavigateToCreation?: () => void
 }
 
-type BoxLayout = {
+type HeroPhotoItem = {
   id: string
-  label: string
-  style: React.CSSProperties
-  direction: 'top-bottom' | 'left-right'
-  delay: number
-}
-
-const COLLAGE_LAYOUTS: BoxLayout[][] = [
-  // Layout 1 (Tall Left + Small Top-Right + Medium Bottom-Right)
-  [
-    {
-      id: 'l1-1',
-      label: 'Visual 01',
-      style: { top: '14%', left: '2%', width: '49%', height: '72%' },
-      direction: 'top-bottom',
-      delay: 0,
-    },
-    {
-      id: 'l1-2',
-      label: 'Visual 02',
-      style: { top: '2%', right: '2%', width: '44%', height: '32%' },
-      direction: 'left-right',
-      delay: 0.12,
-    },
-    {
-      id: 'l1-3',
-      label: 'Visual 03',
-      style: { bottom: '4%', right: '2%', width: '44%', height: '56%' },
-      direction: 'top-bottom',
-      delay: 0.22,
-    },
-  ],
-  // Layout 2 (Large Top-Left + Small Bottom-Center + Medium Mid-Right)
-  [
-    {
-      id: 'l2-1',
-      label: 'Visual 04',
-      style: { top: '2%', left: '0%', width: '52%', height: '58%' },
-      direction: 'left-right',
-      delay: 0,
-    },
-    {
-      id: 'l2-2',
-      label: 'Visual 05',
-      style: { bottom: '2%', left: '24%', width: '32%', height: '32%' },
-      direction: 'top-bottom',
-      delay: 0.14,
-    },
-    {
-      id: 'l2-3',
-      label: 'Visual 06',
-      style: { top: '24%', right: '0%', width: '44%', height: '48%' },
-      direction: 'left-right',
-      delay: 0.24,
-    },
-  ],
-  // Layout 3 (Large Tall Top-Left + Landscape Bottom-Left + Tall Portrait Right)
-  [
-    {
-      id: 'l3-1',
-      label: 'Visual 07',
-      style: { top: '0%', left: '0%', width: '54%', height: '64%' },
-      direction: 'top-bottom',
-      delay: 0,
-    },
-    {
-      id: 'l3-2',
-      label: 'Visual 08',
-      style: { bottom: '0%', left: '22%', width: '34%', height: '30%' },
-      direction: 'left-right',
-      delay: 0.15,
-    },
-    {
-      id: 'l3-3',
-      label: 'Visual 09',
-      style: { top: '20%', right: '0%', width: '42%', height: '64%' },
-      direction: 'top-bottom',
-      delay: 0.25,
-    },
-  ],
-]
-
-type Option2Item = {
-  id: string
-  label: string
+  src: string
+  alt: string
   top: string
   left: string
   width: string
   height: string
 }
 
-// 6 visuals cycling across the 3 scattered/jumbled layouts (some persist & glide/resize, 1 exits, 1 enters)
-const OPTION2_STEPS: Option2Item[][] = [
-  // Step 0 (Layout 1: Tall Left, Small Top-Right, Medium Bottom-Right)
+// 8 real Indian photography images cycling across 4 unique scattered/laid-out grid patterns
+const HERO_STEPS: HeroPhotoItem[][] = [
+  // Pattern 1: Tall Left, Small Top-Right, Medium Bottom-Right
   [
-    { id: 'v1', label: 'Visual 01', top: '14%', left: '2%', width: '49%', height: '72%' },
-    { id: 'v2', label: 'Visual 02', top: '2%', left: '54%', width: '44%', height: '32%' },
-    { id: 'v3', label: 'Visual 03', top: '40%', left: '54%', width: '44%', height: '56%' },
+    { id: 'h1', src: hero1Factory, alt: 'Indian garment factory', top: '14%', left: '2%', width: '49%', height: '72%' },
+    { id: 'h3', src: hero3Handloom, alt: 'Indian handloom weaving', top: '2%', left: '54%', width: '44%', height: '32%' },
+    { id: 'h5', src: hero5Delivery, alt: 'Indian delivery partner', top: '40%', left: '54%', width: '44%', height: '56%' },
   ],
-  // Step 1 (Layout 2: Large Top-Left, Small Bottom-Center, Medium Mid-Right)
+  // Pattern 2: Large Top-Left, Small Bottom-Center, Medium Mid-Right
   [
-    { id: 'v2', label: 'Visual 02', top: '2%', left: '0%', width: '52%', height: '58%' },
-    { id: 'v3', label: 'Visual 03', top: '66%', left: '24%', width: '32%', height: '32%' },
-    { id: 'v4', label: 'Visual 04', top: '24%', left: '56%', width: '44%', height: '48%' },
+    { id: 'h3', src: hero3Handloom, alt: 'Indian handloom weaving', top: '2%', left: '0%', width: '52%', height: '58%' },
+    { id: 'h5', src: hero5Delivery, alt: 'Indian delivery partner', top: '66%', left: '24%', width: '32%', height: '32%' },
+    { id: 'h7', src: hero7Retailer, alt: 'Tier-2 city retailer', top: '24%', left: '56%', width: '44%', height: '48%' },
   ],
-  // Step 2 (Layout 3: Large Tall Top-Left, Landscape Bottom-Left, Tall Portrait Right)
+  // Pattern 3: Large Tall Top-Left, Landscape Bottom-Left, Tall Portrait Right
   [
-    { id: 'v3', label: 'Visual 03', top: '0%', left: '0%', width: '54%', height: '64%' },
-    { id: 'v4', label: 'Visual 04', top: '70%', left: '22%', width: '34%', height: '30%' },
-    { id: 'v5', label: 'Visual 05', top: '20%', left: '58%', width: '42%', height: '64%' },
+    { id: 'h5', src: hero5Delivery, alt: 'Indian delivery partner', top: '0%', left: '0%', width: '54%', height: '64%' },
+    { id: 'h7', src: hero7Retailer, alt: 'Tier-2 city retailer', top: '70%', left: '22%', width: '34%', height: '30%' },
+    { id: 'h2', src: hero2Qc, alt: 'Apparel quality control', top: '20%', left: '58%', width: '42%', height: '64%' },
   ],
-  // Step 3 (Layout 1)
+  // Pattern 4: Wide Top-Right, Tall Bottom-Left, Compact Mid-Right
   [
-    { id: 'v4', label: 'Visual 04', top: '14%', left: '2%', width: '49%', height: '72%' },
-    { id: 'v5', label: 'Visual 05', top: '2%', left: '54%', width: '44%', height: '32%' },
-    { id: 'v6', label: 'Visual 06', top: '40%', left: '54%', width: '44%', height: '56%' },
+    { id: 'h7', src: hero7Retailer, alt: 'Tier-2 city retailer', top: '0%', left: '32%', width: '66%', height: '42%' },
+    { id: 'h2', src: hero2Qc, alt: 'Apparel quality control', top: '26%', left: '0%', width: '44%', height: '70%' },
+    { id: 'h4', src: hero4Craft, alt: 'Traditional block printing', top: '48%', left: '48%', width: '50%', height: '44%' },
   ],
-  // Step 4 (Layout 2)
+  // Pattern 1 (next trio)
   [
-    { id: 'v5', label: 'Visual 05', top: '2%', left: '0%', width: '52%', height: '58%' },
-    { id: 'v6', label: 'Visual 06', top: '66%', left: '24%', width: '32%', height: '32%' },
-    { id: 'v1', label: 'Visual 01', top: '24%', left: '56%', width: '44%', height: '48%' },
+    { id: 'h2', src: hero2Qc, alt: 'Apparel quality control', top: '14%', left: '2%', width: '49%', height: '72%' },
+    { id: 'h4', src: hero4Craft, alt: 'Traditional block printing', top: '2%', left: '54%', width: '44%', height: '32%' },
+    { id: 'h6', src: hero6Auto, alt: 'Indian urban mobility', top: '40%', left: '54%', width: '44%', height: '56%' },
   ],
-  // Step 5 (Layout 3)
+  // Pattern 2 (next trio)
   [
-    { id: 'v6', label: 'Visual 06', top: '0%', left: '0%', width: '54%', height: '64%' },
-    { id: 'v1', label: 'Visual 01', top: '70%', left: '22%', width: '34%', height: '30%' },
-    { id: 'v2', label: 'Visual 02', top: '20%', left: '58%', width: '42%', height: '64%' },
+    { id: 'h4', src: hero4Craft, alt: 'Traditional block printing', top: '2%', left: '0%', width: '52%', height: '58%' },
+    { id: 'h6', src: hero6Auto, alt: 'Indian urban mobility', top: '66%', left: '24%', width: '32%', height: '32%' },
+    { id: 'h8', src: hero8Community, alt: 'Smiling people in Tier-2 city', top: '24%', left: '56%', width: '44%', height: '48%' },
+  ],
+  // Pattern 3 (next trio)
+  [
+    { id: 'h6', src: hero6Auto, alt: 'Indian urban mobility', top: '0%', left: '0%', width: '54%', height: '64%' },
+    { id: 'h8', src: hero8Community, alt: 'Smiling people in Tier-2 city', top: '70%', left: '22%', width: '34%', height: '30%' },
+    { id: 'h1', src: hero1Factory, alt: 'Indian garment factory', top: '20%', left: '58%', width: '42%', height: '64%' },
+  ],
+  // Pattern 4 (next trio)
+  [
+    { id: 'h8', src: hero8Community, alt: 'Smiling people in Tier-2 city', top: '0%', left: '32%', width: '66%', height: '42%' },
+    { id: 'h1', src: hero1Factory, alt: 'Indian garment factory', top: '26%', left: '0%', width: '44%', height: '70%' },
+    { id: 'h3', src: hero3Handloom, alt: 'Indian handloom weaving', top: '48%', left: '48%', width: '50%', height: '44%' },
   ],
 ]
 
@@ -151,8 +90,6 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
   const { scrollY } = useScroll()
   const [isScrolled, setIsScrolled] = useState(false)
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
-  const [heroMode, setHeroMode] = useState<'option1' | 'option2'>('option2')
-  const [layoutIndex, setLayoutIndex] = useState(0)
   const [stepIndex, setStepIndex] = useState(0)
 
   const trackRef = useRef<HTMLDivElement>(null)
@@ -164,8 +101,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setLayoutIndex((prev) => (prev + 1) % COLLAGE_LAYOUTS.length)
-      setStepIndex((prev) => (prev + 1) % OPTION2_STEPS.length)
+      setStepIndex((prev) => (prev + 1) % HERO_STEPS.length)
     }, 3400)
     return () => clearInterval(timer)
   }, [])
@@ -400,135 +336,50 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             </a>
           </motion.div>
 
-          {/* Right Column: Hero Visual Collage (Option 1: Border Wipes | Option 2: 6-Image Glide + Zoom) */}
+          {/* Right Column: 8-Image Scattered Collage (4 Unique Layouts, Smooth Glide + 4-Border Zoom) */}
           <motion.div className="ng-hero-collage-wrap" style={{ y: collageY1 }}>
-            {heroMode === 'option1' ? (
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={layoutIndex}
-                  style={{ position: 'relative', width: '100%', height: '100%' }}
-                >
-                  {COLLAGE_LAYOUTS[layoutIndex].map((box) => {
-                    const closedClip =
-                      box.direction === 'top-bottom'
-                        ? 'inset(0% 0% 100% 0% round 16px)'
-                        : 'inset(0% 100% 0% 0% round 16px)'
-                    const exitClip =
-                      box.direction === 'top-bottom'
-                        ? 'inset(100% 0% 0% 0% round 16px)'
-                        : 'inset(0% 0% 0% 100% round 16px)'
-
-                    return (
-                      <motion.div
-                        key={box.id}
-                        className="ng-free-slot"
-                        style={box.style}
-                        initial={{ clipPath: closedClip, scale: 0.94 }}
-                        animate={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', scale: 1 }}
-                        exit={{ clipPath: exitClip, scale: 0.94 }}
-                        transition={{
-                          duration: 0.48,
-                          delay: box.delay,
-                          ease: [0.76, 0, 0.24, 1],
-                        }}
-                      >
-                        <div className="ng-collage-box">
-                          <span className="ng-collage-label">{box.label}</span>
-                        </div>
-                      </motion.div>
-                    )
-                  })}
-                </motion.div>
+            <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+              <AnimatePresence>
+                {HERO_STEPS[stepIndex].map((item) => {
+                  const targetPos = {
+                    top: item.top,
+                    left: item.left,
+                    width: item.width,
+                    height: item.height,
+                  }
+                  return (
+                    <motion.div
+                      key={item.id}
+                      className="ng-free-slot"
+                      initial={{
+                        ...targetPos,
+                        opacity: 0,
+                        scale: 1.15,
+                        clipPath: 'inset(14% 14% 14% 14% round 16px)',
+                      }}
+                      animate={{
+                        ...targetPos,
+                        opacity: 1,
+                        scale: 1,
+                        clipPath: 'inset(0% 0% 0% 0% round 16px)',
+                      }}
+                      exit={{
+                        opacity: 0,
+                        scale: 1.15,
+                        clipPath: 'inset(14% 14% 14% 14% round 16px)',
+                      }}
+                      transition={{
+                        duration: 1.1,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      <div className="ng-collage-box">
+                        <img src={item.src} alt={item.alt} className="ng-collage-img" />
+                      </div>
+                    </motion.div>
+                  )
+                })}
               </AnimatePresence>
-            ) : (
-              <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                <AnimatePresence>
-                  {OPTION2_STEPS[stepIndex].map((item) => {
-                    const targetPos = {
-                      top: item.top,
-                      left: item.left,
-                      width: item.width,
-                      height: item.height,
-                    }
-                    return (
-                      <motion.div
-                        key={item.id}
-                        className="ng-free-slot"
-                        initial={{
-                          ...targetPos,
-                          opacity: 0,
-                          scale: 1.15,
-                          clipPath: 'inset(14% 14% 14% 14% round 16px)',
-                        }}
-                        animate={{
-                          ...targetPos,
-                          opacity: 1,
-                          scale: 1,
-                          clipPath: 'inset(0% 0% 0% 0% round 16px)',
-                        }}
-                        exit={{
-                          opacity: 0,
-                          scale: 1.15,
-                          clipPath: 'inset(14% 14% 14% 14% round 16px)',
-                        }}
-                        transition={{
-                          duration: 1.1,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                      >
-                        <div className="ng-collage-box">
-                          <span className="ng-collage-label">{item.label}</span>
-                        </div>
-                      </motion.div>
-                    )
-                  })}
-                </AnimatePresence>
-              </div>
-            )}
-
-            {/* Subtle Option 1 / Option 2 Switcher */}
-            <div
-              style={{
-                position: 'absolute',
-                bottom: '-34px',
-                right: '0',
-                display: 'flex',
-                gap: '6px',
-                zIndex: 10,
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setHeroMode('option1')}
-                style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  padding: '4px 10px',
-                  borderRadius: '9999px',
-                  border: '1px solid #e5e7eb',
-                  backgroundColor: heroMode === 'option1' ? '#13214E' : '#ffffff',
-                  color: heroMode === 'option1' ? '#ffffff' : '#6B7280',
-                  cursor: 'pointer',
-                }}
-              >
-                Option 1
-              </button>
-              <button
-                type="button"
-                onClick={() => setHeroMode('option2')}
-                style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  padding: '4px 10px',
-                  borderRadius: '9999px',
-                  border: '1px solid #e5e7eb',
-                  backgroundColor: heroMode === 'option2' ? '#13214E' : '#ffffff',
-                  color: heroMode === 'option2' ? '#ffffff' : '#6B7280',
-                  cursor: 'pointer',
-                }}
-              >
-                Option 2
-              </button>
             </div>
           </motion.div>
         </div>
