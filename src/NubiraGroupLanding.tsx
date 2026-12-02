@@ -98,11 +98,62 @@ const COLLAGE_LAYOUTS: BoxLayout[][] = [
   ],
 ]
 
+type Option2Item = {
+  id: string
+  label: string
+  top: string
+  left: string
+  width: string
+  height: string
+}
+
+// 6 visuals cycling across the 3 scattered/jumbled layouts (some persist & glide/resize, 1 exits, 1 enters)
+const OPTION2_STEPS: Option2Item[][] = [
+  // Step 0 (Layout 1: Tall Left, Small Top-Right, Medium Bottom-Right)
+  [
+    { id: 'v1', label: 'Visual 01', top: '14%', left: '2%', width: '49%', height: '72%' },
+    { id: 'v2', label: 'Visual 02', top: '2%', left: '54%', width: '44%', height: '32%' },
+    { id: 'v3', label: 'Visual 03', top: '40%', left: '54%', width: '44%', height: '56%' },
+  ],
+  // Step 1 (Layout 2: Large Top-Left, Small Bottom-Center, Medium Mid-Right)
+  [
+    { id: 'v2', label: 'Visual 02', top: '2%', left: '0%', width: '52%', height: '58%' },
+    { id: 'v3', label: 'Visual 03', top: '66%', left: '24%', width: '32%', height: '32%' },
+    { id: 'v4', label: 'Visual 04', top: '24%', left: '56%', width: '44%', height: '48%' },
+  ],
+  // Step 2 (Layout 3: Large Tall Top-Left, Landscape Bottom-Left, Tall Portrait Right)
+  [
+    { id: 'v3', label: 'Visual 03', top: '0%', left: '0%', width: '54%', height: '64%' },
+    { id: 'v4', label: 'Visual 04', top: '70%', left: '22%', width: '34%', height: '30%' },
+    { id: 'v5', label: 'Visual 05', top: '20%', left: '58%', width: '42%', height: '64%' },
+  ],
+  // Step 3 (Layout 1)
+  [
+    { id: 'v4', label: 'Visual 04', top: '14%', left: '2%', width: '49%', height: '72%' },
+    { id: 'v5', label: 'Visual 05', top: '2%', left: '54%', width: '44%', height: '32%' },
+    { id: 'v6', label: 'Visual 06', top: '40%', left: '54%', width: '44%', height: '56%' },
+  ],
+  // Step 4 (Layout 2)
+  [
+    { id: 'v5', label: 'Visual 05', top: '2%', left: '0%', width: '52%', height: '58%' },
+    { id: 'v6', label: 'Visual 06', top: '66%', left: '24%', width: '32%', height: '32%' },
+    { id: 'v1', label: 'Visual 01', top: '24%', left: '56%', width: '44%', height: '48%' },
+  ],
+  // Step 5 (Layout 3)
+  [
+    { id: 'v6', label: 'Visual 06', top: '0%', left: '0%', width: '54%', height: '64%' },
+    { id: 'v1', label: 'Visual 01', top: '70%', left: '22%', width: '34%', height: '30%' },
+    { id: 'v2', label: 'Visual 02', top: '20%', left: '58%', width: '42%', height: '64%' },
+  ],
+]
+
 export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroupLandingProps) {
   const { scrollY } = useScroll()
   const [isScrolled, setIsScrolled] = useState(false)
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
+  const [heroMode, setHeroMode] = useState<'option1' | 'option2'>('option2')
   const [layoutIndex, setLayoutIndex] = useState(0)
+  const [stepIndex, setStepIndex] = useState(0)
 
   const trackRef = useRef<HTMLDivElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
@@ -114,7 +165,8 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
   useEffect(() => {
     const timer = setInterval(() => {
       setLayoutIndex((prev) => (prev + 1) % COLLAGE_LAYOUTS.length)
-    }, 3600)
+      setStepIndex((prev) => (prev + 1) % OPTION2_STEPS.length)
+    }, 3400)
     return () => clearInterval(timer)
   }, [])
 
@@ -348,45 +400,136 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             </a>
           </motion.div>
 
-          {/* Right Column: Inconsistent Asymmetric Visual Collage (3 Layouts cycling with top-bottom / left-right border wipes) */}
+          {/* Right Column: Hero Visual Collage (Option 1: Border Wipes | Option 2: 6-Image Glide + Zoom) */}
           <motion.div className="ng-hero-collage-wrap" style={{ y: collageY1 }}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={layoutIndex}
-                style={{ position: 'relative', width: '100%', height: '100%' }}
-              >
-                {COLLAGE_LAYOUTS[layoutIndex].map((box) => {
-                  const closedClip =
-                    box.direction === 'top-bottom'
-                      ? 'inset(0% 0% 100% 0% round 16px)'
-                      : 'inset(0% 100% 0% 0% round 16px)'
-                  const exitClip =
-                    box.direction === 'top-bottom'
-                      ? 'inset(100% 0% 0% 0% round 16px)'
-                      : 'inset(0% 0% 0% 100% round 16px)'
+            {heroMode === 'option1' ? (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={layoutIndex}
+                  style={{ position: 'relative', width: '100%', height: '100%' }}
+                >
+                  {COLLAGE_LAYOUTS[layoutIndex].map((box) => {
+                    const closedClip =
+                      box.direction === 'top-bottom'
+                        ? 'inset(0% 0% 100% 0% round 16px)'
+                        : 'inset(0% 100% 0% 0% round 16px)'
+                    const exitClip =
+                      box.direction === 'top-bottom'
+                        ? 'inset(100% 0% 0% 0% round 16px)'
+                        : 'inset(0% 0% 0% 100% round 16px)'
 
-                  return (
-                    <motion.div
-                      key={box.id}
-                      className="ng-free-slot"
-                      style={box.style}
-                      initial={{ clipPath: closedClip, scale: 0.94 }}
-                      animate={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', scale: 1 }}
-                      exit={{ clipPath: exitClip, scale: 0.94 }}
-                      transition={{
-                        duration: 0.48,
-                        delay: box.delay,
-                        ease: [0.76, 0, 0.24, 1],
-                      }}
-                    >
-                      <div className="ng-collage-box">
-                        <span className="ng-collage-label">{box.label}</span>
-                      </div>
-                    </motion.div>
-                  )
-                })}
-              </motion.div>
-            </AnimatePresence>
+                    return (
+                      <motion.div
+                        key={box.id}
+                        className="ng-free-slot"
+                        style={box.style}
+                        initial={{ clipPath: closedClip, scale: 0.94 }}
+                        animate={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', scale: 1 }}
+                        exit={{ clipPath: exitClip, scale: 0.94 }}
+                        transition={{
+                          duration: 0.48,
+                          delay: box.delay,
+                          ease: [0.76, 0, 0.24, 1],
+                        }}
+                      >
+                        <div className="ng-collage-box">
+                          <span className="ng-collage-label">{box.label}</span>
+                        </div>
+                      </motion.div>
+                    )
+                  })}
+                </motion.div>
+              </AnimatePresence>
+            ) : (
+              <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+                <AnimatePresence>
+                  {OPTION2_STEPS[stepIndex].map((item) => {
+                    const targetPos = {
+                      top: item.top,
+                      left: item.left,
+                      width: item.width,
+                      height: item.height,
+                    }
+                    return (
+                      <motion.div
+                        key={item.id}
+                        className="ng-free-slot"
+                        initial={{
+                          ...targetPos,
+                          opacity: 0,
+                          scale: 1.15,
+                          clipPath: 'inset(14% 14% 14% 14% round 16px)',
+                        }}
+                        animate={{
+                          ...targetPos,
+                          opacity: 1,
+                          scale: 1,
+                          clipPath: 'inset(0% 0% 0% 0% round 16px)',
+                        }}
+                        exit={{
+                          opacity: 0,
+                          scale: 1.15,
+                          clipPath: 'inset(14% 14% 14% 14% round 16px)',
+                        }}
+                        transition={{
+                          duration: 1.1,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                      >
+                        <div className="ng-collage-box">
+                          <span className="ng-collage-label">{item.label}</span>
+                        </div>
+                      </motion.div>
+                    )
+                  })}
+                </AnimatePresence>
+              </div>
+            )}
+
+            {/* Subtle Option 1 / Option 2 Switcher */}
+            <div
+              style={{
+                position: 'absolute',
+                bottom: '-34px',
+                right: '0',
+                display: 'flex',
+                gap: '6px',
+                zIndex: 10,
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setHeroMode('option1')}
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  padding: '4px 10px',
+                  borderRadius: '9999px',
+                  border: '1px solid #e5e7eb',
+                  backgroundColor: heroMode === 'option1' ? '#13214E' : '#ffffff',
+                  color: heroMode === 'option1' ? '#ffffff' : '#6B7280',
+                  cursor: 'pointer',
+                }}
+              >
+                Option 1
+              </button>
+              <button
+                type="button"
+                onClick={() => setHeroMode('option2')}
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  padding: '4px 10px',
+                  borderRadius: '9999px',
+                  border: '1px solid #e5e7eb',
+                  backgroundColor: heroMode === 'option2' ? '#13214E' : '#ffffff',
+                  color: heroMode === 'option2' ? '#ffffff' : '#6B7280',
+                  cursor: 'pointer',
+                }}
+              >
+                Option 2
+              </button>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -411,9 +554,8 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                 disabled={!canScrollLeft}
                 aria-label="Scroll brands left"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="19" y1="12" x2="5" y2="12"></line>
-                  <polyline points="12 19 5 12 12 5"></polyline>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
               </button>
               <button
@@ -423,9 +565,8 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                 disabled={!canScrollRight}
                 aria-label="Scroll brands right"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </button>
             </div>
