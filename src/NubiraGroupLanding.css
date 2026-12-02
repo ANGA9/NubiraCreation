@@ -332,94 +332,79 @@
   transform: translateY(2px);
 }
 
-/* Right: Animated Morphing Visual Collage */
+/* Right: Free-Form Floating Visuals (Independent Sizes & Timings) */
 .ng-hero-collage-wrap {
+  position: relative;
   width: 100%;
-  min-height: 440px;
-  display: flex;
-  align-items: center;
+  height: 480px;
 }
 
-.ng-collage-stage {
-  width: 100%;
-  display: grid;
-  gap: 16px;
+.ng-free-slot {
+  position: absolute;
 }
 
-.ng-stage-0 {
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
+.ng-slot-1 {
+  top: 0%;
+  left: 4%;
+  width: 52%;
+  height: 58%;
+  z-index: 2;
 }
 
-.ng-stage-1 {
-  grid-template-columns: 1fr;
-  gap: 18px;
+.ng-slot-2 {
+  top: 12%;
+  right: 0%;
+  width: 40%;
+  height: 62%;
+  z-index: 1;
 }
 
-.ng-stage-2 {
-  grid-template-columns: 1fr 1fr;
+.ng-slot-3 {
+  bottom: 2%;
+  left: 16%;
+  width: 38%;
+  height: 34%;
+  z-index: 3;
 }
 
-.ng-stage-3 {
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+.ng-slot-4 {
+  bottom: 0%;
+  right: 6%;
+  width: 32%;
+  height: 22%;
+  z-index: 2;
 }
 
-.ng-collage-col-left {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+@media (max-width: 960px) {
+  .ng-hero-collage-wrap {
+    height: 380px;
+  }
 }
 
 .ng-collage-box {
   position: relative;
+  width: 100%;
+  height: 100%;
   border-radius: 16px;
   background: linear-gradient(145deg, #f8fafc 0%, #eef2ff 100%);
   border: 1px solid #e2e8f0;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
-  padding: 16px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
-}
-
-.ng-collage-box-main {
-  aspect-ratio: 4 / 4.1;
-}
-
-.ng-collage-box-small {
-  aspect-ratio: 16 / 10;
-  width: 78%;
-  align-self: flex-end;
-}
-
-.ng-collage-box-tall {
-  aspect-ratio: 3 / 4.2;
-}
-
-.ng-collage-box-wide {
-  aspect-ratio: 16 / 6.5;
-  width: 100%;
-}
-
-.ng-collage-box-span2 {
-  grid-column: span 2;
-  aspect-ratio: 16 / 7;
-}
-
-.ng-collage-box-square {
-  aspect-ratio: 4 / 3;
+  padding: 14px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
 }
 
 .ng-collage-label {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #64748b;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(6px);
-  padding: 5px 10px;
+  padding: 4px 9px;
   border-radius: 6px;
   border: 1px solid rgba(226, 232, 240, 0.8);
 }

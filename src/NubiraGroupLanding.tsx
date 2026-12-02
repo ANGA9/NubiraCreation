@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import React, { useState, useEffect, useRef } from 'react'
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import './NubiraGroupLanding.css'
 
 import rikshoImg from './assets/images/riksho.png'
@@ -15,15 +15,128 @@ interface NubiraGroupLandingProps {
   onNavigateToCreation?: () => void
 }
 
+type BoxLayout = {
+  id: string
+  label: string
+  style: React.CSSProperties
+  direction: 'top-bottom' | 'left-right'
+  delay: number
+}
+
+const COLLAGE_LAYOUTS: BoxLayout[][] = [
+  // Layout 1 (Tall Left + Small Top-Right + Medium Bottom-Right)
+  [
+    {
+      id: 'l1-1',
+      label: 'Visual 01',
+      style: { top: '14%', left: '2%', width: '49%', height: '72%' },
+      direction: 'top-bottom',
+      delay: 0,
+    },
+    {
+      id: 'l1-2',
+      label: 'Visual 02',
+      style: { top: '2%', right: '2%', width: '44%', height: '32%' },
+      direction: 'left-right',
+      delay: 0.12,
+    },
+    {
+      id: 'l1-3',
+      label: 'Visual 03',
+      style: { bottom: '4%', right: '2%', width: '44%', height: '56%' },
+      direction: 'top-bottom',
+      delay: 0.22,
+    },
+  ],
+  // Layout 2 (Large Top-Left + Small Bottom-Center + Medium Mid-Right)
+  [
+    {
+      id: 'l2-1',
+      label: 'Visual 04',
+      style: { top: '2%', left: '0%', width: '52%', height: '58%' },
+      direction: 'left-right',
+      delay: 0,
+    },
+    {
+      id: 'l2-2',
+      label: 'Visual 05',
+      style: { bottom: '2%', left: '24%', width: '32%', height: '32%' },
+      direction: 'top-bottom',
+      delay: 0.14,
+    },
+    {
+      id: 'l2-3',
+      label: 'Visual 06',
+      style: { top: '24%', right: '0%', width: '44%', height: '48%' },
+      direction: 'left-right',
+      delay: 0.24,
+    },
+  ],
+  // Layout 3 (Large Tall Top-Left + Landscape Bottom-Left + Tall Portrait Right)
+  [
+    {
+      id: 'l3-1',
+      label: 'Visual 07',
+      style: { top: '0%', left: '0%', width: '54%', height: '64%' },
+      direction: 'top-bottom',
+      delay: 0,
+    },
+    {
+      id: 'l3-2',
+      label: 'Visual 08',
+      style: { bottom: '0%', left: '22%', width: '34%', height: '30%' },
+      direction: 'left-right',
+      delay: 0.15,
+    },
+    {
+      id: 'l3-3',
+      label: 'Visual 09',
+      style: { top: '20%', right: '0%', width: '42%', height: '64%' },
+      direction: 'top-bottom',
+      delay: 0.25,
+    },
+  ],
+]
+
 export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroupLandingProps) {
   const { scrollY } = useScroll()
   const [isScrolled, setIsScrolled] = useState(false)
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
+  const [layoutIndex, setLayoutIndex] = useState(0)
 
-  // Parallax transforms for the 3 hero collage boxes
-  const collageY1 = useTransform(scrollY, [0, 600], [0, -28])
-  const collageY2 = useTransform(scrollY, [0, 600], [0, 32])
-  const collageY3 = useTransform(scrollY, [0, 600], [0, -16])
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [canScrollLeft, setCanScrollLeft] = useState(false)
+  const [canScrollRight, setCanScrollRight] = useState(true)
+
+  // Parallax transforms for the hero collage
+  const collageY1 = useTransform(scrollY, [0, 600], [0, -24])
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setLayoutIndex((prev) => (prev + 1) % COLLAGE_LAYOUTS.length)
+    }, 3600)
+    return () => clearInterval(timer)
+  }, [])
+
+  const updateTrackButtons = () => {
+    const el = trackRef.current
+    if (!el) return
+    setCanScrollLeft(el.scrollLeft > 4)
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+  }
+
+  useEffect(() => {
+    updateTrackButtons()
+    window.addEventListener('resize', updateTrackButtons)
+    return () => window.removeEventListener('resize', updateTrackButtons)
+  }, [])
+
+  const scrollTrack = (dir: 'left' | 'right') => {
+    const el = trackRef.current
+    if (!el) return
+    const amount = 390
+    el.scrollBy({ left: dir === 'left' ? -amount : amount, behavior: 'smooth' })
+  }
 
   useEffect(() => {
     const unsubscribe = scrollY.on('change', (latest) => {
@@ -63,13 +176,13 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       contain: false,
     },
     {
-      id: 'anga9',
-      name: 'Anga9',
-      tagline: 'Connecting Businesses. Creating Opportunities.',
-      description: 'Unified B2B marketplace connecting suppliers and retailers directly.',
-      url: 'https://anga9.com',
-      image: anga9Img,
-      contain: false,
+      id: 'dusmint',
+      name: 'Dusmint',
+      tagline: 'Freshness & Essentials. Delivered.',
+      description: 'Direct-to-consumer essentials built for speed, quality, and everyday reliability.',
+      url: 'https://dusmint.com',
+      image: dusmintImg,
+      contain: true,
     },
     {
       id: 'house-of-gargi',
@@ -81,13 +194,13 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       contain: false,
     },
     {
-      id: 'dusmint',
-      name: 'Dusmint',
-      tagline: 'Freshness & Essentials. Delivered.',
-      description: 'Direct-to-consumer essentials built for speed, quality, and everyday reliability.',
-      url: 'https://dusmint.com',
-      image: dusmintImg,
-      contain: true,
+      id: 'anga9',
+      name: 'Anga9',
+      tagline: 'Connecting Businesses. Creating Opportunities.',
+      description: 'Unified B2B marketplace connecting suppliers and retailers directly.',
+      url: 'https://anga9.com',
+      image: anga9Img,
+      contain: false,
     },
     {
       id: 'nubira-creation',
@@ -235,43 +348,46 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             </a>
           </motion.div>
 
-          {/* Right Column: 3-Card Asymmetric Collage (Empty Placeholder Boxes) */}
-          <div className="ng-hero-collage">
-            <div className="ng-collage-col-left">
+          {/* Right Column: Inconsistent Asymmetric Visual Collage (3 Layouts cycling with top-bottom / left-right border wipes) */}
+          <motion.div className="ng-hero-collage-wrap" style={{ y: collageY1 }}>
+            <AnimatePresence mode="wait">
               <motion.div
-                className="ng-collage-box ng-collage-box-main"
-                style={{ y: collageY1 }}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                whileHover={{ y: -4 }}
+                key={layoutIndex}
+                style={{ position: 'relative', width: '100%', height: '100%' }}
               >
-                <span className="ng-collage-label">Visual 01</span>
-              </motion.div>
+                {COLLAGE_LAYOUTS[layoutIndex].map((box) => {
+                  const closedClip =
+                    box.direction === 'top-bottom'
+                      ? 'inset(0% 0% 100% 0% round 16px)'
+                      : 'inset(0% 100% 0% 0% round 16px)'
+                  const exitClip =
+                    box.direction === 'top-bottom'
+                      ? 'inset(100% 0% 0% 0% round 16px)'
+                      : 'inset(0% 0% 0% 100% round 16px)'
 
-              <motion.div
-                className="ng-collage-box ng-collage-box-small"
-                style={{ y: collageY3 }}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.25 }}
-                whileHover={{ y: -4 }}
-              >
-                <span className="ng-collage-label">Visual 02</span>
+                  return (
+                    <motion.div
+                      key={box.id}
+                      className="ng-free-slot"
+                      style={box.style}
+                      initial={{ clipPath: closedClip, scale: 0.94 }}
+                      animate={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', scale: 1 }}
+                      exit={{ clipPath: exitClip, scale: 0.94 }}
+                      transition={{
+                        duration: 0.48,
+                        delay: box.delay,
+                        ease: [0.76, 0, 0.24, 1],
+                      }}
+                    >
+                      <div className="ng-collage-box">
+                        <span className="ng-collage-label">{box.label}</span>
+                      </div>
+                    </motion.div>
+                  )
+                })}
               </motion.div>
-            </div>
-
-            <motion.div
-              className="ng-collage-box ng-collage-box-tall"
-              style={{ y: collageY2 }}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.18 }}
-              whileHover={{ y: -4 }}
-            >
-              <span className="ng-collage-label">Visual 03</span>
-            </motion.div>
-          </div>
+            </AnimatePresence>
+          </motion.div>
         </div>
       </section>
 
@@ -279,14 +395,47 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       <section id="brands" className="ng-brands-section">
         <div className="ng-container">
           <div className="ng-section-header">
-            <h2 className="ng-section-title">A diverse portfolio of growing companies</h2>
-            <p className="ng-section-subtitle">
-              Six independent platforms across mobility, commerce, manufacturing, and lifestyle — built for scale.
-            </p>
-            <div className="ng-accent-bar"></div>
+            <div>
+              <h2 className="ng-section-title">A diverse portfolio of growing companies</h2>
+              <p className="ng-section-subtitle">
+                Six independent platforms across mobility, commerce, manufacturing, and lifestyle — built for scale.
+              </p>
+              <div className="ng-accent-bar"></div>
+            </div>
+
+            <div className="ng-track-controls">
+              <button
+                type="button"
+                className="ng-track-btn"
+                onClick={() => scrollTrack('left')}
+                disabled={!canScrollLeft}
+                aria-label="Scroll brands left"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+              <button
+                type="button"
+                className="ng-track-btn"
+                onClick={() => scrollTrack('right')}
+                disabled={!canScrollRight}
+                aria-label="Scroll brands right"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
           </div>
 
-          <div className="ng-brands-track">
+          <div
+            ref={trackRef}
+            className="ng-brands-track"
+            onScroll={updateTrackButtons}
+          >
             {brands.map((brand) => (
               <a
                 key={brand.id}
