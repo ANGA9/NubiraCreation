@@ -6,7 +6,7 @@ import rikshoImg from './assets/images/riksho.png'
 import zigzaImg from './assets/images/zigza.png'
 import anga9Img from './assets/images/anga9.png'
 import hogImg from './assets/images/hog.png'
-import handshakeImg from './assets/images/handshake.png'
+import handshakeImg from './assets/images/vision_handshake.jpg'
 import nubiraGroupLogo from './assets/images/nubira-group-logo.png'
 import nubiraGroupLogoWhite from './assets/images/nubira-group-logo-white.png'
 import nubiraGroupIcon from './assets/images/nubira-group-icon.png'
@@ -115,6 +115,7 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
       hero6Auto,
       hero7Retailer,
       hero8Community,
+      handshakeImg,
     ]
     heroImgs.forEach((src) => {
       const img = new Image()

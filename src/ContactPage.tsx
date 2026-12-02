@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import './NubiraGroupLanding.css'
 import nubiraGroupLogo from './assets/images/nubira-group-logo.png'
 import nubiraGroupLogoWhite from './assets/images/nubira-group-logo-white.png'
-import handshakeImg from './assets/images/handshake.png'
+import contactVisualImg from './assets/images/contact_visual.jpg'
 
 interface ContactPageProps {
   onNavigate: (path: string) => void
@@ -368,7 +368,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
               }}
             >
               <img
-                src={handshakeImg}
+                src={contactVisualImg}
                 alt="The Nubira Group"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
