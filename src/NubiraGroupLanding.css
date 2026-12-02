@@ -1,12 +1,13 @@
 /* Nubira Group Landing Page Styles */
 .ng-page {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #111827;
   background-color: #ffffff;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+  letter-spacing: -0.01em;
 }
 
 .ng-container {
@@ -19,6 +20,7 @@
 
 /* NAVBAR (Spark-inspired clean bar + scroll progress) */
 .ng-navbar {
+  font-family: 'DM Sans', sans-serif;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -269,7 +271,7 @@
 .ng-hero-title {
   font-family: 'Newsreader', Georgia, serif;
   font-size: clamp(46px, 5.2vw, 68px);
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: -0.025em;
   color: #1f242d;
   margin-bottom: 22px;
@@ -277,15 +279,18 @@
 }
 
 .ng-hero-desc {
+  font-family: 'Inter', sans-serif;
   font-size: clamp(16px, 1.5vw, 19px);
   color: #4B5563;
   line-height: 1.55;
+  letter-spacing: -0.015em;
   max-width: 480px;
   margin: 0 0 32px;
   font-weight: 400;
 }
 
 .ng-btn-primary {
+  font-family: 'DM Sans', sans-serif;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -294,7 +299,7 @@
   background-color: #13214E;
   color: #ffffff;
   font-size: 14.5px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(19, 33, 78, 0.2);
   transition: all 0.25s ease;
