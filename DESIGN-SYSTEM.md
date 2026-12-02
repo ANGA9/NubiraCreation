@@ -28,7 +28,7 @@
 
 | Element | Font Family | Weight | Size | Line Height | Letter Spacing |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Headline (`H1`)** | `Newsreader` | `400` | `clamp(50px, 5.8vw, 76px)` | `1.06` | `-0.025em` |
+| **Hero Headline (`H1`)** | `Newsreader` | `400` | `clamp(42px, 4.6vw, 62px)` | `1.06` | `-0.025em` |
 | **Section Heading (`H2`)** | `Newsreader` | `400` | `clamp(36px, 4.2vw, 52px)` | `1.10` | `-0.02em` |
 | **Hero Subtext** | `Inter` | `400` | `clamp(17px, 1.65vw, 21px)` | `1.55` | `-0.015em` |
 | **Section Subheading** | `Inter` | `400` | `18px` | `1.55` | `-0.01em` |

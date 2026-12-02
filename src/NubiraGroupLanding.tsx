@@ -102,7 +102,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
   useEffect(() => {
     const timer = setInterval(() => {
       setStepIndex((prev) => (prev + 1) % HERO_STEPS.length)
-    }, 4200)
+    }, 3000)
     return () => clearInterval(timer)
   }, [])
 
@@ -305,12 +305,12 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <h1 className="ng-hero-title">
-              Next-generation<br />
-              platforms built<br />
-              by Nubira
+              Everyday commerce,<br />
+              mobility, and craft,<br />
+              powered by Nubira
             </h1>
             <p className="ng-hero-desc">
-              One group, multiple possibilities — building technology-led brands for a smarter, connected future.
+              Six independent brands uniting B2B trade, factory intelligence, urban mobility, and artisanal fashion across India.
             </p>
             <a href="#brands" className="ng-btn-primary">
               <span>Explore Our Brands</span>
@@ -363,7 +363,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                         clipPath: 'inset(50% 50% 50% 50% round 16px)',
                       }}
                       transition={{
-                        duration: 1.45,
+                        duration: 0.85,
                         ease: [0.76, 0, 0.24, 1],
                       }}
                     >
