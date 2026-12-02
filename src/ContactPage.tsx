@@ -11,6 +11,7 @@ interface ContactPageProps {
 
 export default function ContactPage({ onNavigate }: ContactPageProps) {
   const [sent, setSent] = useState(false)
+  const [companyOpen, setCompanyOpen] = useState(false)
   const [form, setForm] = useState({
     company: 'The Nubira Group',
     name: '',
@@ -18,6 +19,16 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
     phone: '',
     query: '',
   })
+
+  const companies = [
+    'The Nubira Group',
+    'Riksho',
+    'Zigza',
+    'Dusmint',
+    'House of Gargi',
+    'Anga9',
+    'Nubira Creation',
+  ]
 
   const goHome = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -111,7 +122,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 lineHeight: 1.08,
               }}
             >
-              We’d love to hear from you!
+              Get in touch with us
             </h1>
             <p
               style={{
@@ -121,7 +132,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 lineHeight: 1.55,
               }}
             >
-              Have questions, partnership ideas, or inquiries? Reach out and we’ll respond shortly.
+              Direct inquiries, partnerships, and support across our six operating companies.
             </p>
           </motion.div>
 
@@ -130,7 +141,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
               display: 'grid',
               gridTemplateColumns: '1.35fr 0.85fr',
               gap: '40px',
-              alignItems: 'stretch',
+              alignItems: 'start',
               maxWidth: '1200px',
               margin: '0 auto',
             }}
@@ -206,21 +217,87 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                       </svg>
                       SELECT COMPANY
                     </label>
-                    <select
-                      className="ng-field"
-                      style={{ borderRadius: '4px' }}
-                      value={form.company}
-                      onChange={(e) => setForm({ ...form, company: e.target.value })}
-                      aria-label="Select company"
-                    >
-                      <option value="The Nubira Group">The Nubira Group</option>
-                      <option value="Riksho">Riksho</option>
-                      <option value="Zigza">Zigza</option>
-                      <option value="Dusmint">Dusmint</option>
-                      <option value="House of Gargi">House of Gargi</option>
-                      <option value="Anga9">Anga9</option>
-                      <option value="Nubira Creation">Nubira Creation</option>
-                    </select>
+                    <div style={{ position: 'relative' }}>
+                      <button
+                        type="button"
+                        onClick={() => setCompanyOpen((prev) => !prev)}
+                        className="ng-field"
+                        style={{
+                          borderRadius: '4px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          paddingRight: '26px',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                        }}
+                        aria-label="Select company"
+                      >
+                        <span>{form.company}</span>
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#374151"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          style={{
+                            transform: companyOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                            transition: 'transform 0.2s ease',
+                          }}
+                        >
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </button>
+
+                      {companyOpen && (
+                        <div
+                          style={{
+                            position: 'absolute',
+                            top: 'calc(100% + 4px)',
+                            left: 0,
+                            right: 0,
+                            backgroundColor: '#ffffff',
+                            border: '1px solid #d1d5db',
+                            borderRadius: '4px',
+                            zIndex: 40,
+                            padding: '4px',
+                          }}
+                        >
+                          {companies.map((c) => {
+                            const active = form.company === c
+                            return (
+                              <button
+                                key={c}
+                                type="button"
+                                onClick={() => {
+                                  setForm({ ...form, company: c })
+                                  setCompanyOpen(false)
+                                }}
+                                style={{
+                                  width: '100%',
+                                  textAlign: 'left',
+                                  padding: '9px 12px',
+                                  borderRadius: '3px',
+                                  border: 'none',
+                                  backgroundColor: active ? '#13214E' : 'transparent',
+                                  color: active ? '#ffffff' : '#111827',
+                                  fontFamily: "'Plus Jakarta Sans', sans-serif",
+                                  fontSize: '14.5px',
+                                  fontWeight: active ? 600 : 400,
+                                  cursor: 'pointer',
+                                  display: 'block',
+                                }}
+                              >
+                                {c}
+                              </button>
+                            )
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   <div>
@@ -246,7 +323,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                     <input
                       type="text"
                       required
-                      placeholder="Your name"
+                      placeholder="Enter your name"
                       className="ng-field"
                       style={{ borderRadius: '4px' }}
                       value={form.name}
@@ -278,7 +355,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                       <input
                         type="email"
                         required
-                        placeholder="Your email"
+                        placeholder="Enter your email address"
                         className="ng-field"
                         style={{ borderRadius: '4px' }}
                         value={form.email}
@@ -307,7 +384,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                       <input
                         type="tel"
                         required
-                        placeholder="+91 Phone number"
+                        placeholder="Enter your phone number"
                         className="ng-field"
                         style={{ borderRadius: '4px' }}
                         value={form.phone}
@@ -338,7 +415,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                     <textarea
                       required
                       rows={5}
-                      placeholder="Detailed query"
+                      placeholder="Write your detailed query..."
                       className="ng-field"
                       style={{ borderRadius: '4px' }}
                       value={form.query}
@@ -362,8 +439,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 borderRadius: '4px',
                 overflow: 'hidden',
                 border: '1px solid #d1d5db',
-                height: '100%',
-                minHeight: '340px',
+                height: '520px',
                 backgroundColor: '#f8fafc',
               }}
             >
