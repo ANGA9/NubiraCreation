@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import './NubiraGroupLanding.css'
 
 import rikshoImg from './assets/images/riksho.png'
@@ -7,14 +7,14 @@ import zigzaImg from './assets/images/zigza.png'
 import anga9Img from './assets/images/anga9.png'
 import hogImg from './assets/images/hog.png'
 import handshakeImg from './assets/images/handshake.png'
+import nubiraGroupLogo from './assets/images/nubira-group-logo.jpg'
 
 interface NubiraGroupLandingProps {
   onNavigateToCreation?: () => void
 }
 
 export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroupLandingProps) {
-  const { scrollY, scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 })
+  const { scrollY } = useScroll()
   const [isScrolled, setIsScrolled] = useState(false)
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
 
@@ -97,13 +97,11 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
         <div className="ng-container ng-nav-inner">
           {/* Logo */}
           <a href="/" className="ng-logo">
-            <svg width="30" height="30" viewBox="0 0 40 40" fill="none" className="ng-logo-n">
-              <path d="M8 32V8L26 32V8" stroke="#13214E" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <div className="ng-logo-text">
-              <span className="ng-logo-ubira">NUBIRA</span>
-              <span className="ng-logo-group">GROUP</span>
-            </div>
+            <img
+              src={nubiraGroupLogo}
+              alt="The Nubira Group"
+              style={{ height: '32px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }}
+            />
           </a>
 
           {/* Center Nav Links */}
@@ -153,7 +151,6 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             </a>
           </div>
         </div>
-        <motion.div className="ng-scroll-progress" style={{ scaleX }} />
       </header>
 
       {/* SECTION 1: HERO SECTION (Spark Split + Eternal Cursor Grid) */}

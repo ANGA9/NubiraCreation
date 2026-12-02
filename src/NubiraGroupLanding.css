@@ -271,7 +271,7 @@
 .ng-hero-title {
   font-family: 'Newsreader', Georgia, serif;
   font-size: clamp(46px, 5.2vw, 68px);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.025em;
   color: #1f242d;
   margin-bottom: 22px;
