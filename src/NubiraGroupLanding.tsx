@@ -8,6 +8,7 @@ import anga9Img from './assets/images/anga9.png'
 import hogImg from './assets/images/hog.png'
 import handshakeImg from './assets/images/handshake.png'
 import nubiraGroupLogo from './assets/images/nubira-group-logo.png'
+import nubiraGroupLogoWhite from './assets/images/nubira-group-logo-white.png'
 import dusmintImg from './assets/images/dusmint.jpg'
 import nubiraCreationImg from './assets/images/nubira-creation.jpg'
 
@@ -640,68 +641,100 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
         </div>
       </section>
 
-      {/* SECTION 5: FOOTER */}
-      <footer id="contact" className="ng-footer">
-        <div className="ng-footer-banner">
-          <div className="ng-container ng-footer-grid">
-            {/* Col 1: Logo */}
-            <div className="ng-footer-col">
-              <a href="/" className="ng-logo">
-                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" className="ng-logo-n">
-                  <path d="M8 32V8L26 32V8" stroke="#3154FE" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* SECTION 5: FOOTER (Deep Navy #13214E) */}
+      <div id="contact" className="ng-footer-wrap">
+        <footer className="ng-footer">
+          <div className="ng-container">
+            <div className="ng-footer-top">
+              {/* Left Column: White Logo + Tagline + Email Subscribe */}
+              <div className="ng-footer-brand-col">
+                <a href="/">
+                  <img
+                    src={nubiraGroupLogoWhite}
+                    alt="The Nubira Group"
+                    className="ng-footer-logo"
+                  />
+                </a>
+                <p className="ng-footer-tagline">
+                  Stay connected with The Nubira Group’s latest updates
+                </p>
+                <form
+                  className="ng-footer-form"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                  }}
+                >
+                  <input
+                    type="email"
+                    placeholder="Email address"
+                    aria-label="Email address"
+                    className="ng-footer-input"
+                    required
+                  />
+                  <button type="submit" className="ng-footer-submit">
+                    Submit
+                  </button>
+                </form>
+              </div>
+
+              {/* Col 2: Our Brands */}
+              <div className="ng-footer-col">
+                <h4>Our Brands</h4>
+                <ul>
+                  <li><a href="https://riksho.com" target="_blank" rel="noopener noreferrer">Riksho</a></li>
+                  <li><a href="https://zigza.in" target="_blank" rel="noopener noreferrer">Zigza</a></li>
+                  <li><a href="https://dusmint.com" target="_blank" rel="noopener noreferrer">Dusmint</a></li>
+                  <li><a href="https://gargisaha.com" target="_blank" rel="noopener noreferrer">House of Gargi</a></li>
+                  <li><a href="https://anga9.com" target="_blank" rel="noopener noreferrer">Anga9</a></li>
+                  <li><a href="/nubira-creation" target="_blank" rel="noopener noreferrer">Nubira Creation</a></li>
+                </ul>
+              </div>
+
+              {/* Col 3: Group */}
+              <div className="ng-footer-col">
+                <h4>Group</h4>
+                <ul>
+                  <li><a href="#about">About Us</a></li>
+                  <li><a href="#values">Shared Values</a></li>
+                  <li><a href="#about">Investors</a></li>
+                  <li><a href="mailto:contact@nubiragroup.com">Contact Us</a></li>
+                </ul>
+              </div>
+
+              {/* Col 4: Connect */}
+              <div className="ng-footer-col">
+                <h4>Connect</h4>
+                <ul>
+                  <li><a href="mailto:contact@nubiragroup.com">contact@nubiragroup.com</a></li>
+                  <li><span>Kolkata, West Bengal</span></li>
+                  <li><span>India</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="ng-footer-socials">
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ng-footer-social-link"
+                aria-label="LinkedIn"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
                 </svg>
-                <div className="ng-logo-text">
-                  <span className="ng-logo-ubira">UBIRA</span>
-                  <span className="ng-logo-group">GROUP</span>
-                </div>
               </a>
             </div>
 
-            {/* Col 2: Our Brands */}
-            <div className="ng-footer-col">
-              <h4>Our Brands</h4>
-              <ul>
-                <li><a href="https://riksho.com" target="_blank" rel="noopener noreferrer">Riksho</a></li>
-                <li><a href="https://anga9.com" target="_blank" rel="noopener noreferrer">Anga9</a></li>
-                <li><a href="https://zigza.in" target="_blank" rel="noopener noreferrer">Zigza</a></li>
-                <li><a href="https://gargisaha.com" target="_blank" rel="noopener noreferrer">House of gargi</a></li>
-                <li>
-                  <a href="/nubira-creation" onClick={handleCreationClick} style={{ color: '#2563EB', fontWeight: 600 }}>
-                    Nubira Creation →
-                  </a>
-                </li>
-              </ul>
-            </div>
+            <div className="ng-footer-divider" />
 
-            {/* Col 3: About */}
-            <div className="ng-footer-col">
-              <h4>About</h4>
-              <ul>
-                <li><a href="#about">Culture</a></li>
-                <li><a href="#careers">Careers</a></li>
-                <li><a href="#about">Impact</a></li>
-                <li><a href="#about">Blog</a></li>
-              </ul>
-            </div>
-
-            {/* Col 4: Get In Touch */}
-            <div className="ng-footer-col">
-              <h4>Get In Touch</h4>
-              <ul>
-                <li><a href="mailto:contact@nubiragroup.com">Contact</a></li>
-              </ul>
+            <div className="ng-footer-bottom">
+              <span>© 2026 The Nubira Group. All rights reserved.</span>
+              <span>Building everyday platforms for the real India.</span>
             </div>
           </div>
-        </div>
-
-        {/* Footer Bottom Bar */}
-        <div className="ng-footer-bottom">
-          <div className="ng-container ng-footer-bottom-inner">
-            <span>© 2025 Nubira Group. All rights reserved.</span>
-            <span>Building innovative brands for a better tomorrow.</span>
-          </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </div>
   )
 }

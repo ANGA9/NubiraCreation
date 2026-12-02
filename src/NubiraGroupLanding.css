@@ -794,41 +794,109 @@
   line-height: 1.55;
 }
 
-/* SECTION 5: FOOTER */
-.ng-footer {
+/* SECTION 5: FOOTER (Deep Navy #13214E Spark-inspired) */
+.ng-footer-wrap {
+  padding: 24px 24px 24px;
+  background-color: #ffffff;
   margin-top: auto;
 }
 
-.ng-footer-banner {
-  background-color: #F4F6FB;
-  padding: 64px 0 54px;
-  border-top: 1px solid #E5E7EB;
+.ng-footer {
+  background-color: #13214E;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 64px 0 40px;
 }
 
-.ng-footer-grid {
+.ng-footer-top {
   display: grid;
-  grid-template-columns: 1.8fr 1fr 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 56px;
 }
 
-@media (max-width: 900px) {
-  .ng-footer-grid {
+@media (max-width: 960px) {
+  .ng-footer-top {
     grid-template-columns: 1fr 1fr;
     gap: 36px;
   }
 }
 
-@media (max-width: 540px) {
-  .ng-footer-grid {
+@media (max-width: 600px) {
+  .ng-footer-top {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 32px;
   }
 }
 
-.ng-footer-col h4 {
-  font-size: 15px;
-  font-weight: 700;
+.ng-footer-brand-col {
+  max-width: 360px;
+}
+
+.ng-footer-logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.ng-footer-tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 20px;
+}
+
+.ng-footer-form {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 5px;
+  gap: 6px;
+}
+
+.ng-footer-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px;
   color: #111827;
+  background: transparent;
+  min-width: 0;
+}
+
+.ng-footer-input::placeholder {
+  color: #9CA3AF;
+}
+
+.ng-footer-submit {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #13214E;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ng-footer-submit:hover {
+  background-color: #1e3375;
+}
+
+.ng-footer-col h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #ffffff;
   margin-bottom: 18px;
 }
 
@@ -841,29 +909,57 @@
   gap: 12px;
 }
 
-.ng-footer-col a {
-  font-size: 14px;
-  color: #6B7280;
+.ng-footer-col a,
+.ng-footer-col span {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color 0.2s ease;
 }
 
 .ng-footer-col a:hover {
-  color: #2563EB;
+  color: #ffffff;
+}
+
+.ng-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.ng-footer-social-link {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.ng-footer-social-link:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.ng-footer-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin-bottom: 20px;
 }
 
 .ng-footer-bottom {
-  background-color: #ffffff;
-  padding: 22px 0;
-  border-top: 1px solid #f1f3f6;
-  font-size: 13px;
-  color: #9CA3AF;
-}
-
-.ng-footer-bottom-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.5;
 }
