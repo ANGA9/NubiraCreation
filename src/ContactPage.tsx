@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import './NubiraGroupLanding.css'
-import nubiraGroupLogo from './assets/images/nubira-group-logo.png'
-import nubiraGroupLogoWhite from './assets/images/nubira-group-logo-white.png'
-import contactVisualImg from './assets/images/contact_visual.jpg'
+import nubiraGroupLogo from './assets/images/nubira-group-logo.webp'
+import nubiraGroupLogoWhite from './assets/images/nubira-group-logo-white.webp'
+import contactVisualImg from './assets/images/contact_visual.webp'
 
 interface ContactPageProps {
   onNavigate: (path: string) => void

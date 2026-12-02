@@ -2,25 +2,25 @@ import React, { useState, useEffect, useRef } from 'react'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import './NubiraGroupLanding.css'
 
-import rikshoImg from './assets/images/riksho.png'
-import zigzaImg from './assets/images/zigza.png'
-import anga9Img from './assets/images/anga9.png'
-import hogImg from './assets/images/hog.png'
-import handshakeImg from './assets/images/vision_handshake.jpg'
-import nubiraGroupLogo from './assets/images/nubira-group-logo.png'
-import nubiraGroupLogoWhite from './assets/images/nubira-group-logo-white.png'
-import nubiraGroupIcon from './assets/images/nubira-group-icon.png'
-import dusmintImg from './assets/images/dusmint.jpg'
-import nubiraCreationImg from './assets/images/nubira-creation.jpg'
+import rikshoImg from './assets/images/riksho.webp'
+import zigzaImg from './assets/images/zigza.webp'
+import anga9Img from './assets/images/anga9.webp'
+import hogImg from './assets/images/hog.webp'
+import handshakeImg from './assets/images/vision_handshake.webp'
+import nubiraGroupLogo from './assets/images/nubira-group-logo.webp'
+import nubiraGroupLogoWhite from './assets/images/nubira-group-logo-white.webp'
+import nubiraGroupIcon from './assets/images/nubira-group-icon.webp'
+import dusmintImg from './assets/images/dusmint.webp'
+import nubiraCreationImg from './assets/images/nubira-creation.webp'
 
-import hero1Factory from './assets/images/hero/hero_1_factory.jpg'
-import hero2Qc from './assets/images/hero/hero_2_qc.jpg'
-import hero3Handloom from './assets/images/hero/hero_3_handloom.jpg'
-import hero4Craft from './assets/images/hero/hero_4_craft.jpg'
-import hero5Delivery from './assets/images/hero/hero_5_delivery.jpg'
-import hero6Auto from './assets/images/hero/hero_6_auto.jpg'
-import hero7Retailer from './assets/images/hero/hero_7_retailer.jpg'
-import hero8Community from './assets/images/hero/hero_8_community.jpg'
+import hero1Factory from './assets/images/hero/hero_1_factory.webp'
+import hero2Qc from './assets/images/hero/hero_2_qc.webp'
+import hero3Handloom from './assets/images/hero/hero_3_handloom.webp'
+import hero4Craft from './assets/images/hero/hero_4_craft.webp'
+import hero5Delivery from './assets/images/hero/hero_5_delivery.webp'
+import hero6Auto from './assets/images/hero/hero_6_auto.webp'
+import hero7Retailer from './assets/images/hero/hero_7_retailer.webp'
+import hero8Community from './assets/images/hero/hero_8_community.webp'
 
 interface NubiraGroupLandingProps {
   onNavigateToContact?: () => void
@@ -353,6 +353,7 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
             <img
               src={nubiraGroupLogo}
               alt="The Nubira Group"
+              fetchPriority="high"
               style={{ height: '44px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }}
             />
           </a>
@@ -509,7 +510,7 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
                       }}
                     >
                       <div className="ng-collage-box">
-                        <img src={item.src} alt={item.alt} className="ng-collage-img" />
+                        <img src={item.src} alt={item.alt} fetchPriority="high" className="ng-collage-img" />
                       </div>
                     </motion.div>
                   )
@@ -533,7 +534,7 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
             <div>
               <h2 className="ng-section-title">A diverse portfolio of growing companies</h2>
               <p className="ng-section-subtitle">
-                Six independent platforms across mobility, commerce, manufacturing, and lifestyle — built for scale.
+                Six independent platforms across mobility, commerce, manufacturing, and lifestyle, built for scale.
               </p>
               <div className="ng-accent-bar"></div>
             </div>
@@ -582,6 +583,7 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
                   <img
                     src={brand.image}
                     alt={brand.name}
+                    decoding="async"
                     className={brand.contain ? 'ng-brand-img-contain' : 'ng-brand-img'}
                   />
                 </div>
@@ -864,7 +866,7 @@ export default function NubiraGroupLanding({ onNavigateToContact }: NubiraGroupL
 
           <div className="ng-investor-cta-bar">
             <span className="ng-investor-cta-text">
-              Plus Jakarta Sansested in partnering, investing, or requesting our group overview?
+              Interested in partnering, investing, or requesting our group overview?
             </span>
             <a href="mailto:contact@nubiracreation.com" className="ng-btn-primary">
               <span>Investor Inquiries</span>
