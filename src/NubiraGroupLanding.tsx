@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import './NubiraGroupLanding.css'
 
 import rikshoImg from './assets/images/riksho.png'
@@ -12,6 +13,34 @@ interface NubiraGroupLandingProps {
 }
 
 export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroupLandingProps) {
+  const { scrollY, scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 })
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
+
+  // Parallax transforms for the 3 hero collage boxes
+  const collageY1 = useTransform(scrollY, [0, 600], [0, -28])
+  const collageY2 = useTransform(scrollY, [0, 600], [0, 32])
+  const collageY3 = useTransform(scrollY, [0, 600], [0, -16])
+
+  useEffect(() => {
+    const unsubscribe = scrollY.on('change', (latest) => {
+      setIsScrolled(latest > 24)
+    })
+    return () => unsubscribe()
+  }, [scrollY])
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    })
+  }
+
+  const handleHeroMouseLeave = () => {
+    setMousePos({ x: -1000, y: -1000 })
+  }
   const brands = [
     {
       id: 'riksho',
@@ -63,46 +92,164 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
 
   return (
     <div className="ng-page">
-      {/* SECTION 1: HEADER & NAVBAR */}
-      <header className="ng-navbar">
+      {/* SECTION 1: HEADER & NAVBAR (Spark-style) */}
+      <header className={`ng-navbar ${isScrolled ? 'scrolled' : ''}`}>
         <div className="ng-container ng-nav-inner">
           {/* Logo */}
           <a href="/" className="ng-logo">
-            <svg width="34" height="34" viewBox="0 0 40 40" fill="none" className="ng-logo-n">
-              <path d="M8 32V8L26 32V8" stroke="#3154FE" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+            <svg width="30" height="30" viewBox="0 0 40 40" fill="none" className="ng-logo-n">
+              <path d="M8 32V8L26 32V8" stroke="#13214E" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <div className="ng-logo-text">
-              <span className="ng-logo-ubira">UBIRA</span>
+              <span className="ng-logo-ubira">NUBIRA</span>
               <span className="ng-logo-group">GROUP</span>
             </div>
           </a>
 
-          {/* Nav Links */}
+          {/* Center Nav Links */}
           <nav className="ng-nav-links">
-            <a href="/" className="ng-nav-link active">Home</a>
+            <a href="/" className="ng-nav-link">Home</a>
+            <div className="ng-nav-dropdown-wrap">
+              <a href="#brands" className="ng-nav-link">
+                <span>Our Brands</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </a>
+              <div className="ng-nav-dropdown">
+                <a href="https://riksho.com" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>Riksho</span>
+                  <span>↗</span>
+                </a>
+                <a href="https://zigza.in" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>Zigza</span>
+                  <span>↗</span>
+                </a>
+                <a href="https://anga9.com" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>Anga9</span>
+                  <span>↗</span>
+                </a>
+                <a href="https://gargisaha.com" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>House of Gargi</span>
+                  <span>↗</span>
+                </a>
+                <a href="/nubira-creation" onClick={handleCreationClick} className="ng-dropdown-item">
+                  <span>Nubira Creation</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
             <a href="#about" className="ng-nav-link">About</a>
-            <a href="#brands" className="ng-nav-link">Our Brands</a>
-            <a href="#careers" className="ng-nav-link">Careers</a>
+            <a href="#values" className="ng-nav-link">Values</a>
+          </nav>
+
+          {/* Right Actions */}
+          <div className="ng-nav-actions">
+            <a href="/nubira-creation" onClick={handleCreationClick} className="ng-btn-outline">
+              Nubira Creation
+            </a>
             <a href="#contact" className="ng-contact-btn">
               <span>Contact</span>
-              <span>→</span>
             </a>
-          </nav>
+          </div>
         </div>
+        <motion.div className="ng-scroll-progress" style={{ scaleX }} />
       </header>
 
-      {/* SECTION 1: HERO SECTION */}
-      <section className="ng-hero">
-        <div className="ng-container ng-hero-content">
-          <h1 className="ng-hero-title">The Nubira Group</h1>
-          <p className="ng-hero-subtitle">One group multiple possibilites</p>
-          <p className="ng-hero-desc">
-            A technology-led holding company building innovative brands for a smarter, moreconnected future.
-          </p>
-          <a href="#brands" className="ng-btn-primary">
-            <span>Explore Our Brands</span>
-            <span>→</span>
-          </a>
+      {/* SECTION 1: HERO SECTION (Spark Split + Eternal Cursor Grid) */}
+      <section
+        className="ng-hero"
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={handleHeroMouseLeave}
+      >
+        {/* Minimal Grid Pattern */}
+        <div className="ng-hero-grid-bg" />
+        {/* Cursor-illuminated Grid Layer */}
+        <div
+          className="ng-hero-grid-glow"
+          style={{
+            WebkitMaskImage: `radial-gradient(280px circle at ${mousePos.x}px ${mousePos.y}px, black 0%, transparent 100%)`,
+            maskImage: `radial-gradient(280px circle at ${mousePos.x}px ${mousePos.y}px, black 0%, transparent 100%)`,
+          }}
+        />
+
+        <div className="ng-container ng-hero-inner">
+          {/* Left Column: Editorial Headline + CTA */}
+          <motion.div
+            className="ng-hero-left"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h1 className="ng-hero-title">
+              Next-generation<br />
+              platforms built<br />
+              by Nubira
+            </h1>
+            <p className="ng-hero-desc">
+              One group, multiple possibilities — building technology-led brands for a smarter, connected future.
+            </p>
+            <a href="#brands" className="ng-btn-primary">
+              <span>Explore Our Brands</span>
+              <span>→</span>
+            </a>
+
+            {/* Eternal-style Scroll Cue */}
+            <a href="#brands" className="ng-scroll-cue" aria-label="Scroll to brands">
+              <motion.svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                animate={{ y: [0, 3, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </motion.svg>
+            </a>
+          </motion.div>
+
+          {/* Right Column: 3-Card Asymmetric Collage (Empty Placeholder Boxes) */}
+          <div className="ng-hero-collage">
+            <div className="ng-collage-col-left">
+              <motion.div
+                className="ng-collage-box ng-collage-box-main"
+                style={{ y: collageY1 }}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                whileHover={{ y: -4 }}
+              >
+                <span className="ng-collage-label">Visual 01</span>
+              </motion.div>
+
+              <motion.div
+                className="ng-collage-box ng-collage-box-small"
+                style={{ y: collageY3 }}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.25 }}
+                whileHover={{ y: -4 }}
+              >
+                <span className="ng-collage-label">Visual 02</span>
+              </motion.div>
+            </div>
+
+            <motion.div
+              className="ng-collage-box ng-collage-box-tall"
+              style={{ y: collageY2 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.18 }}
+              whileHover={{ y: -4 }}
+            >
+              <span className="ng-collage-label">Visual 03</span>
+            </motion.div>
+          </div>
         </div>
       </section>
 

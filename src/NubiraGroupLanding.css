@@ -267,13 +267,13 @@
 }
 
 .ng-hero-title {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: clamp(48px, 5.8vw, 76px);
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(46px, 5.2vw, 68px);
   font-weight: 400;
-  letter-spacing: -0.02em;
-  color: #111827;
+  letter-spacing: -0.025em;
+  color: #1f242d;
   margin-bottom: 22px;
-  line-height: 1.03;
+  line-height: 1.08;
 }
 
 .ng-hero-desc {
