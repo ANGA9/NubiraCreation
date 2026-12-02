@@ -7,7 +7,7 @@ import zigzaImg from './assets/images/zigza.png'
 import anga9Img from './assets/images/anga9.png'
 import hogImg from './assets/images/hog.png'
 import handshakeImg from './assets/images/handshake.png'
-import nubiraGroupLogo from './assets/images/nubira-group-logo.jpg'
+import nubiraGroupLogo from './assets/images/nubira-group-logo.png'
 
 interface NubiraGroupLandingProps {
   onNavigateToCreation?: () => void
@@ -100,7 +100,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             <img
               src={nubiraGroupLogo}
               alt="The Nubira Group"
-              style={{ height: '32px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }}
+              style={{ height: '44px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }}
             />
           </a>
 
