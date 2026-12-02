@@ -9,6 +9,7 @@ import hogImg from './assets/images/hog.png'
 import handshakeImg from './assets/images/handshake.png'
 import nubiraGroupLogo from './assets/images/nubira-group-logo.png'
 import nubiraGroupLogoWhite from './assets/images/nubira-group-logo-white.png'
+import nubiraGroupIcon from './assets/images/nubira-group-icon.png'
 import dusmintImg from './assets/images/dusmint.jpg'
 import nubiraCreationImg from './assets/images/nubira-creation.jpg'
 
@@ -92,6 +93,8 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
   const [isScrolled, setIsScrolled] = useState(false)
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
   const [stepIndex, setStepIndex] = useState(0)
+  const [showPreloader, setShowPreloader] = useState(true)
+  const [preloaderExiting, setPreloaderExiting] = useState(false)
   const [showCookie, setShowCookie] = useState(() => {
     if (typeof window !== 'undefined') {
       return !localStorage.getItem('nubira_cookie_consent')
@@ -132,6 +135,15 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
     const amount = 390
     el.scrollBy({ left: dir === 'left' ? -amount : amount, behavior: 'smooth' })
   }
+
+  useEffect(() => {
+    const exitTimer = setTimeout(() => setPreloaderExiting(true), 1550)
+    const hideTimer = setTimeout(() => setShowPreloader(false), 2150)
+    return () => {
+      clearTimeout(exitTimer)
+      clearTimeout(hideTimer)
+    }
+  }, [])
 
   useEffect(() => {
     const unsubscribe = scrollY.on('change', (latest) => {
@@ -238,6 +250,83 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
 
   return (
     <div className="ng-page">
+      {/* PRELOADER */}
+      <AnimatePresence>
+        {showPreloader && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            animate={{ opacity: preloaderExiting ? 0 : 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              backgroundColor: '#ffffff',
+              zIndex: 9999,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              pointerEvents: preloaderExiting ? 'none' : 'auto',
+            }}
+          >
+            <motion.div
+              animate={
+                preloaderExiting
+                  ? { x: '-36vw', y: '-42vh', scale: 0.72, opacity: 0 }
+                  : { x: 0, y: 0, scale: 1, opacity: 1 }
+              }
+              transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '14px',
+              }}
+            >
+              {/* Rotating N Icon -> slides left */}
+              <motion.img
+                src={nubiraGroupIcon}
+                alt="Nubira Icon"
+                initial={{ rotate: 0, x: 40, scale: 0.8, opacity: 0 }}
+                animate={{ rotate: 360, x: 0, scale: 1, opacity: 1 }}
+                transition={{
+                  rotate: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+                  x: { delay: 0.65, duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.4 },
+                  opacity: { duration: 0.3 },
+                }}
+                style={{
+                  height: '52px',
+                  width: 'auto',
+                  objectFit: 'contain',
+                  mixBlendMode: 'multiply',
+                }}
+              />
+
+              {/* NUBIRA GROUP flying out to the right */}
+              <motion.span
+                initial={{ opacity: 0, x: -24, clipPath: 'inset(0% 100% 0% 0%)' }}
+                animate={{ opacity: 1, x: 0, clipPath: 'inset(0% 0% 0% 0%)' }}
+                transition={{
+                  delay: 0.7,
+                  duration: 0.55,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                style={{
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '26px',
+                  fontWeight: 700,
+                  letterSpacing: '0.14em',
+                  color: '#13214E',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                NUBIRA GROUP
+              </motion.span>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* SECTION 1: HEADER & NAVBAR (Spark-style) */}
       <header className={`ng-navbar ${isScrolled ? 'scrolled' : ''}`}>
         <div className="ng-container ng-nav-inner">
