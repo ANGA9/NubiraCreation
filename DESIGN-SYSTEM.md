@@ -28,8 +28,8 @@
 
 | Element | Font Family | Weight | Size | Line Height | Letter Spacing |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Headline (`H1`)** | `Newsreader` | `400` | `clamp(46px, 5.2vw, 68px)` | `1.08` | `-0.025em` |
-| **Section Heading (`H2`)** | `Newsreader` | `400` | `clamp(30px, 3.6vw, 44px)` | `1.12` | `-0.02em` |
+| **Hero Headline (`H1`)** | `Newsreader` | `400` | `clamp(50px, 5.8vw, 76px)` | `1.06` | `-0.025em` |
+| **Section Heading (`H2`)** | `Newsreader` | `400` | `clamp(36px, 4.2vw, 52px)` | `1.10` | `-0.02em` |
 | **Hero Subtext** | `Inter` | `400` | `clamp(16px, 1.5vw, 19px)` | `1.55` | `-0.015em` |
 | **Section Subheading** | `Inter` | `400` | `16px – 18px` | `1.55` | `-0.01em` |
 | **Card Tagline (`H4`)** | `Inter` | `600` | `17px` | `1.35` | `-0.01em` |

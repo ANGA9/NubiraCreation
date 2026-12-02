@@ -8,6 +8,8 @@ import anga9Img from './assets/images/anga9.png'
 import hogImg from './assets/images/hog.png'
 import handshakeImg from './assets/images/handshake.png'
 import nubiraGroupLogo from './assets/images/nubira-group-logo.png'
+import dusmintImg from './assets/images/dusmint.jpg'
+import nubiraCreationImg from './assets/images/nubira-creation.jpg'
 
 interface NubiraGroupLandingProps {
   onNavigateToCreation?: () => void
@@ -46,37 +48,55 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       id: 'riksho',
       name: 'Riksho',
       tagline: 'Moving People. Moving Possibilities.',
-      description:
-        'Connecting people and businesses through seamless rides, local transport and reliable parcel delivery — all in one platform.',
+      description: 'Zero-commission rides, local transport, and parcel delivery in one platform.',
       url: 'https://riksho.com',
       image: rikshoImg,
+      contain: false,
     },
     {
       id: 'zigza',
       name: 'Zigza',
       tagline: 'Smarter Inventory. Better Decisions.',
-      description:
-        'Helping garment businesses streamline inventory, improve stock visibility and make smarter operational decisions with AI-driven insights.',
+      description: 'AI-driven inventory and floor management for garment businesses.',
       url: 'https://zigza.in',
       image: zigzaImg,
+      contain: false,
     },
     {
       id: 'anga9',
       name: 'Anga9',
       tagline: 'Connecting Businesses. Creating Opportunities.',
-      description:
-        'Empowering businesses to discover suppliers, access products and build stronger commercial connections through a unified B2B marketplace.',
+      description: 'Unified B2B marketplace connecting suppliers and retailers directly.',
       url: 'https://anga9.com',
       image: anga9Img,
+      contain: false,
     },
     {
       id: 'house-of-gargi',
-      name: 'House of gargi',
+      name: 'House of Gargi',
       tagline: 'Crafted by Hand. Worn with Meaning.',
-      description:
-        'Celebrating the beauty of handcrafted creations through thoughtfully made sarees, kurtas and distinctive pieces rooted in artistry and individuality.',
+      description: 'Handcrafted sarees, kurtas, and artisanal pieces rooted in heritage.',
       url: 'https://gargisaha.com',
       image: hogImg,
+      contain: false,
+    },
+    {
+      id: 'dusmint',
+      name: 'Dusmint',
+      tagline: 'Freshness & Essentials. Delivered.',
+      description: 'Direct-to-consumer essentials built for speed, quality, and everyday reliability.',
+      url: 'https://dusmint.com',
+      image: dusmintImg,
+      contain: true,
+    },
+    {
+      id: 'nubira-creation',
+      name: 'Nubira Creation',
+      tagline: 'Apparel Manufacturing at Scale.',
+      description: 'End-to-end garment manufacturing from sampling to global logistics.',
+      url: '/nubira-creation',
+      image: nubiraCreationImg,
+      contain: true,
     },
   ]
 
@@ -109,7 +129,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             <a href="/" className="ng-nav-link">Home</a>
             <div className="ng-nav-dropdown-wrap">
               <a href="#brands" className="ng-nav-link">
-                <span>Our Brands</span>
+                <span>Portfolio</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
@@ -131,14 +151,19 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                   <span>House of Gargi</span>
                   <span>↗</span>
                 </a>
-                <a href="/nubira-creation" onClick={handleCreationClick} className="ng-dropdown-item">
+                <a href="https://dusmint.com" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
+                  <span>Dusmint</span>
+                  <span>↗</span>
+                </a>
+                <a href="/nubira-creation" target="_blank" rel="noopener noreferrer" className="ng-dropdown-item">
                   <span>Nubira Creation</span>
-                  <span>→</span>
+                  <span>↗</span>
                 </a>
               </div>
             </div>
             <a href="#about" className="ng-nav-link">About</a>
             <a href="#values" className="ng-nav-link">Values</a>
+            <a href="#about" className="ng-nav-link">Investors</a>
           </nav>
 
           {/* Right Actions */}
@@ -250,18 +275,18 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
         </div>
       </section>
 
-      {/* SECTION 2: PORTFOLIO OF BRANDS */}
+      {/* SECTION 2: PORTFOLIO OF BRANDS (Horizontal Scrollable Track) */}
       <section id="brands" className="ng-brands-section">
         <div className="ng-container">
           <div className="ng-section-header">
             <h2 className="ng-section-title">A diverse portfolio of growing companies</h2>
             <p className="ng-section-subtitle">
-              From e-commerce to lifestyle, from digital platforms to community-driven spaces — our brands are built for the next generation.
+              Six independent platforms across mobility, commerce, manufacturing, and lifestyle — built for scale.
             </p>
             <div className="ng-accent-bar"></div>
           </div>
 
-          <div className="ng-brands-grid">
+          <div className="ng-brands-track">
             {brands.map((brand) => (
               <a
                 key={brand.id}
@@ -269,13 +294,16 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ng-brand-card"
-                title={`Visit ${brand.name} (${brand.url})`}
+                title={`Visit ${brand.name}`}
               >
                 <div className="ng-brand-banner">
-                  <img src={brand.image} alt={brand.name} className="ng-brand-img" />
+                  <img
+                    src={brand.image}
+                    alt={brand.name}
+                    className={brand.contain ? 'ng-brand-img-contain' : 'ng-brand-img'}
+                  />
                 </div>
                 <div className="ng-brand-info">
-                  <h3 className="ng-brand-name">{brand.name}</h3>
                   <h4 className="ng-brand-tagline">{brand.tagline}</h4>
                   <p className="ng-brand-desc">{brand.description}</p>
                   <div className="ng-brand-arrow">

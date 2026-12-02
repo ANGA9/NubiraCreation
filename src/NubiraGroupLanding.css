@@ -270,12 +270,12 @@
 
 .ng-hero-title {
   font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(46px, 5.2vw, 68px);
+  font-size: clamp(50px, 5.8vw, 76px);
   font-weight: 400;
   letter-spacing: -0.025em;
   color: #1f242d;
   margin-bottom: 22px;
-  line-height: 1.08;
+  line-height: 1.06;
 }
 
 .ng-hero-desc {
@@ -332,18 +332,43 @@
   transform: translateY(2px);
 }
 
-/* Right: 3-Card Asymmetric Collage (Empty Placeholder Boxes for Future Images) */
-.ng-hero-collage {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 18px;
+/* Right: Animated Morphing Visual Collage */
+.ng-hero-collage-wrap {
+  width: 100%;
+  min-height: 440px;
+  display: flex;
   align-items: center;
+}
+
+.ng-collage-stage {
+  width: 100%;
+  display: grid;
+  gap: 16px;
+}
+
+.ng-stage-0 {
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+}
+
+.ng-stage-1 {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.ng-stage-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ng-stage-3 {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
 .ng-collage-col-left {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .ng-collage-box {
@@ -359,7 +384,7 @@
 }
 
 .ng-collage-box-main {
-  aspect-ratio: 4 / 4.2;
+  aspect-ratio: 4 / 4.1;
 }
 
 .ng-collage-box-small {
@@ -370,6 +395,20 @@
 
 .ng-collage-box-tall {
   aspect-ratio: 3 / 4.2;
+}
+
+.ng-collage-box-wide {
+  aspect-ratio: 16 / 6.5;
+  width: 100%;
+}
+
+.ng-collage-box-span2 {
+  grid-column: span 2;
+  aspect-ratio: 16 / 7;
+}
+
+.ng-collage-box-square {
+  aspect-ratio: 4 / 3;
 }
 
 .ng-collage-label {
@@ -393,17 +432,53 @@
 }
 
 .ng-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
   margin-bottom: 44px;
 }
 
 .ng-section-title {
   font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(32px, 3.8vw, 44px);
+  font-size: clamp(36px, 4.2vw, 52px);
   font-weight: 400;
   color: #1f242d;
   margin-bottom: 12px;
   letter-spacing: -0.02em;
-  line-height: 1.12;
+  line-height: 1.1;
+}
+
+.ng-track-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ng-track-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #13214E;
+  background-color: #ffffff;
+  color: #13214E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ng-track-btn:hover:not(:disabled) {
+  background-color: #13214E;
+  color: #ffffff;
+}
+
+.ng-track-btn:disabled {
+  border-color: #e5e7eb;
+  color: #cbd5e1;
+  cursor: default;
 }
 
 .ng-section-subtitle {
@@ -427,23 +502,15 @@
   gap: 28px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding-bottom: 20px;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .ng-brands-track::-webkit-scrollbar {
-  height: 6px;
-}
-
-.ng-brands-track::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.ng-brands-track::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
-  border-radius: 9999px;
+  display: none;
 }
 
 .ng-brand-card {
