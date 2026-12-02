@@ -30,9 +30,9 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Hero Headline (`H1`)** | `Newsreader` | `400` | `clamp(50px, 5.8vw, 76px)` | `1.06` | `-0.025em` |
 | **Section Heading (`H2`)** | `Newsreader` | `400` | `clamp(36px, 4.2vw, 52px)` | `1.10` | `-0.02em` |
-| **Hero Subtext** | `Inter` | `400` | `clamp(16px, 1.5vw, 19px)` | `1.55` | `-0.015em` |
-| **Section Subheading** | `Inter` | `400` | `16px – 18px` | `1.55` | `-0.01em` |
-| **Card Tagline (`H4`)** | `Inter` | `600` | `17px` | `1.35` | `-0.01em` |
-| **Body / Card Description** | `Inter` | `400` | `14px – 15px` | `1.55` | `-0.01em` |
+| **Hero Subtext** | `Inter` | `400` | `clamp(17px, 1.65vw, 21px)` | `1.55` | `-0.015em` |
+| **Section Subheading** | `Inter` | `400` | `18px` | `1.55` | `-0.01em` |
+| **Card Tagline (`H4`)** | `Inter` | `600` | `19px` | `1.35` | `-0.01em` |
+| **Body / Card Description** | `Inter` | `400` | `15.5px` | `1.55` | `-0.01em` |
 | **Navbar Links** | `DM Sans` | `500` | `15.5px` | `1.2` | `0` |
 | **Buttons & CTAs** | `DM Sans` | `500`–`600` | `15px` | `1.2` | `0` |

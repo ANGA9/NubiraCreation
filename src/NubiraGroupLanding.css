@@ -280,11 +280,11 @@
 
 .ng-hero-desc {
   font-family: 'Inter', sans-serif;
-  font-size: clamp(16px, 1.5vw, 19px);
+  font-size: clamp(17px, 1.65vw, 21px);
   color: #4B5563;
   line-height: 1.55;
   letter-spacing: -0.015em;
-  max-width: 480px;
+  max-width: 500px;
   margin: 0 0 32px;
   font-weight: 400;
 }
@@ -460,11 +460,11 @@
 
 .ng-section-subtitle {
   font-family: 'Inter', sans-serif;
-  font-size: 16.5px;
+  font-size: 18px;
   color: #4B5563;
   line-height: 1.55;
   margin-bottom: 18px;
-  max-width: 680px;
+  max-width: 720px;
 }
 
 .ng-accent-bar {
@@ -550,20 +550,20 @@
 
 .ng-brand-tagline {
   font-family: 'Inter', sans-serif;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
   color: #111827;
   line-height: 1.35;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   letter-spacing: -0.01em;
 }
 
 .ng-brand-desc {
   font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  color: #6B7280;
-  line-height: 1.5;
-  margin-bottom: 14px;
+  font-size: 15.5px;
+  color: #4B5563;
+  line-height: 1.55;
+  margin-bottom: 16px;
   flex-grow: 1;
 }
 

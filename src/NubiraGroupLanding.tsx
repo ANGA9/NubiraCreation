@@ -102,7 +102,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
   useEffect(() => {
     const timer = setInterval(() => {
       setStepIndex((prev) => (prev + 1) % HERO_STEPS.length)
-    }, 3400)
+    }, 4200)
     return () => clearInterval(timer)
   }, [])
 
@@ -353,24 +353,18 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                       className="ng-free-slot"
                       initial={{
                         ...targetPos,
-                        opacity: 0,
-                        scale: 1.15,
-                        clipPath: 'inset(14% 14% 14% 14% round 16px)',
+                        clipPath: 'inset(50% 50% 50% 50% round 16px)',
                       }}
                       animate={{
                         ...targetPos,
-                        opacity: 1,
-                        scale: 1,
                         clipPath: 'inset(0% 0% 0% 0% round 16px)',
                       }}
                       exit={{
-                        opacity: 0,
-                        scale: 1.15,
-                        clipPath: 'inset(14% 14% 14% 14% round 16px)',
+                        clipPath: 'inset(50% 50% 50% 50% round 16px)',
                       }}
                       transition={{
-                        duration: 1.1,
-                        ease: [0.22, 1, 0.36, 1],
+                        duration: 1.45,
+                        ease: [0.76, 0, 0.24, 1],
                       }}
                     >
                       <div className="ng-collage-box">
