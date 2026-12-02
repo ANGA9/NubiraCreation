@@ -454,131 +454,188 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
         </div>
       </section>
 
-      {/* SECTION 3: VISION & MISSION */}
-      <section id="about" className="ng-vision-section">
+      {/* SECTION 3: ABOUT */}
+      <section id="about" className="ng-about-section">
         <div className="ng-container">
-          <div className="ng-vision-grid">
-            {/* Left: Handshake Image provided by user */}
-            <div className="ng-handshake-wrapper">
+          <div className="ng-section-header">
+            <div>
+              <h2 className="ng-section-title">Built to last, operated from the ground up</h2>
+              <p className="ng-section-subtitle">
+                A parent company uniting technology, manufacturing, and consumer brands under one disciplined operating standard.
+              </p>
+              <div className="ng-accent-bar"></div>
+            </div>
+          </div>
+
+          <div className="ng-about-grid">
+            <motion.div
+              className="ng-about-media"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
               <img
                 src={handshakeImg}
                 alt="Nubira Technology & Human Connection"
-                className="ng-handshake-img"
+                className="ng-about-img"
               />
-            </div>
+            </motion.div>
 
-            {/* Right: Vision & Mission Content */}
-            <div className="ng-vision-content">
-              <p className="ng-vision-lead">
-                <strong>Nubira Group</strong> is a parent company that brings together multiple software and consumer-focused brands under one vision — to build sustainable, innovative businesses that create long-term value.
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <p className="ng-about-lead">
+                <strong>The Nubira Group</strong> builds and operates independent companies across everyday commerce, urban mobility, factory intelligence, and artisanal craft, creating durable value for communities across India.
               </p>
 
-              <div className="ng-vision-points">
-                <div>
-                  <div className="ng-point-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <div className="ng-about-cards">
+                <div className="ng-about-card">
+                  <div className="ng-about-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                      <circle cx="12" cy="2" r="3"/>
+                      <circle cx="12" cy="12" r="3"/>
                     </svg>
                   </div>
-                  <h4 className="ng-point-title">Our Vision</h4>
-                  <p className="ng-point-desc">
-                    To be a leading multi-brand technology group, known for innovation, trust and positive impact in everyday lives.
+                  <h4 className="ng-about-card-title">Our Vision</h4>
+                  <p className="ng-about-card-desc">
+                    To be a trusted multi-brand group known for practical innovation and lasting everyday impact.
                   </p>
                 </div>
 
-                <div>
-                  <div className="ng-point-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <div className="ng-about-card">
+                  <div className="ng-about-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="12" cy="12" r="10"/>
                       <circle cx="12" cy="12" r="6"/>
                       <circle cx="12" cy="12" r="2"/>
                     </svg>
                   </div>
-                  <h4 className="ng-point-title">Our Mission</h4>
-                  <p className="ng-point-desc">
-                    To build and scale high-quality digital and consumer brands through technology, people and a long-term approach to growth.
+                  <h4 className="ng-about-card-title">Our Mission</h4>
+                  <p className="ng-about-card-desc">
+                    To scale high-quality digital and consumer platforms through people, technology, and patience.
                   </p>
                 </div>
               </div>
-            </div>
+
+              <div className="ng-about-stats">
+                <div>
+                  <div className="ng-stat-num">06</div>
+                  <div className="ng-stat-label">Active Brands</div>
+                </div>
+                <div>
+                  <div className="ng-stat-num">04</div>
+                  <div className="ng-stat-label">Core Sectors</div>
+                </div>
+                <div>
+                  <div className="ng-stat-num">2019</div>
+                  <div className="ng-stat-label">Founded</div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: SHARED VALUES */}
+      {/* SECTION 4: VALUES */}
       <section id="values" className="ng-values-section">
         <div className="ng-container">
-          <div className="ng-values-grid">
-            <div className="ng-values-left">
-              <h2 className="ng-values-title">
-                Different<br />
-                businesses.<br />
-                Shared values.
-              </h2>
-              <p className="ng-values-desc">
-                Each brand operates independently, with its own team, culture and market focus — while being part of a larger ecosystem that supports collaboration, innovation and sustainable growth.
+          <div className="ng-section-header">
+            <div>
+              <h2 className="ng-section-title">Different businesses. Shared values.</h2>
+              <p className="ng-section-subtitle">
+                Each brand operates with its own team and market focus, backed by a shared ecosystem built for sustainable growth.
               </p>
-              <div className="ng-values-arrow">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </div>
+              <div className="ng-accent-bar"></div>
             </div>
+          </div>
 
-            <div className="ng-values-cards">
-              {/* Value 1: Technology & Innovation */}
-              <div className="ng-value-item">
-                <div className="ng-value-icon-circle ng-icon-blue">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <div className="ng-values-grid">
+            <motion.div
+              className="ng-value-card"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: 0 }}
+            >
+              <div className="ng-value-top">
+                <div className="ng-value-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
                     <line x1="8" y1="21" x2="16" y2="21"/>
                     <line x1="12" y1="17" x2="12" y2="21"/>
                   </svg>
                 </div>
-                <h4 className="ng-value-title">Technology &amp; Innovation</h4>
-                <p className="ng-value-text">Building digital products for real-world problems.</p>
+                <span className="ng-value-num">01</span>
               </div>
+              <h4 className="ng-value-title">Technology for Real Markets</h4>
+              <p className="ng-value-text">Building practical digital tools that solve everyday operational friction.</p>
+            </motion.div>
 
-              {/* Value 2: Entrepreneurship & Agility */}
-              <div className="ng-value-item">
-                <div className="ng-value-icon-circle ng-icon-purple">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <motion.div
+              className="ng-value-card"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+            >
+              <div className="ng-value-top">
+                <div className="ng-value-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="3" y="4" width="18" height="12" rx="2"/>
                     <line x1="2" y1="20" x2="22" y2="20"/>
                   </svg>
                 </div>
-                <h4 className="ng-value-title">Entrepreneurship &amp; Agility</h4>
-                <p className="ng-value-text">Independent teams. Fast execution.</p>
+                <span className="ng-value-num">02</span>
               </div>
+              <h4 className="ng-value-title">Autonomous Execution</h4>
+              <p className="ng-value-text">Independent teams with full ownership, speed, and accountability.</p>
+            </motion.div>
 
-              {/* Value 3: Long-term Thinking */}
-              <div className="ng-value-item">
-                <div className="ng-value-icon-circle ng-icon-green">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <motion.div
+              className="ng-value-card"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: 0.16 }}
+            >
+              <div className="ng-value-top">
+                <div className="ng-value-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6v2h8v-2c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z"/>
                     <line x1="9" y1="21" x2="15" y2="21"/>
                   </svg>
                 </div>
-                <h4 className="ng-value-title">Long-term Thinking</h4>
-                <p className="ng-value-text">Sustainable growth beyond short-term gains.</p>
+                <span className="ng-value-num">03</span>
               </div>
+              <h4 className="ng-value-title">Long-Term Compounding</h4>
+              <p className="ng-value-text">Sustainable fundamentals prioritized over short-term vanity metrics.</p>
+            </motion.div>
 
-              {/* Value 4: People & Communities */}
-              <div className="ng-value-item">
-                <div className="ng-value-icon-circle ng-icon-orange">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <motion.div
+              className="ng-value-card"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: 0.24 }}
+            >
+              <div className="ng-value-top">
+                <div className="ng-value-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                     <circle cx="9" cy="7" r="4"/>
                     <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
                     <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                   </svg>
                 </div>
-                <h4 className="ng-value-title">People &amp; Communities</h4>
-                <p className="ng-value-text">Empowering teams, users and local ecosystems.</p>
+                <span className="ng-value-num">04</span>
               </div>
-            </div>
+              <h4 className="ng-value-title">People &amp; Communities</h4>
+              <p className="ng-value-text">Empowering local merchants, drivers, artisans, and teams together.</p>
+            </motion.div>
           </div>
         </div>
       </section>
