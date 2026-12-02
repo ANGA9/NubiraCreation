@@ -218,7 +218,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
       <header className={`ng-navbar ${isScrolled ? 'scrolled' : ''}`}>
         <div className="ng-container ng-nav-inner">
           {/* Logo */}
-          <a href="/" className="ng-logo">
+          <a href="/" onClick={(e) => scrollToSection(e)} className="ng-logo">
             <img
               src={nubiraGroupLogo}
               alt="The Nubira Group"
@@ -228,9 +228,9 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
 
           {/* Center Nav Links */}
           <nav className="ng-nav-links">
-            <a href="/" className="ng-nav-link">Home</a>
+            <a href="/" onClick={(e) => scrollToSection(e)} className="ng-nav-link">Home</a>
             <div className="ng-nav-dropdown-wrap">
-              <a href="#brands" className="ng-nav-link">
+              <a href="#brands" onClick={(e) => scrollToSection(e, 'brands')} className="ng-nav-link">
                 <span>Portfolio</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="6 9 12 15 18 9"></polyline>
@@ -263,9 +263,9 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                 </a>
               </div>
             </div>
-            <a href="#about" className="ng-nav-link">About</a>
-            <a href="#values" className="ng-nav-link">Values</a>
-            <a href="#about" className="ng-nav-link">Investors</a>
+            <a href="#about" onClick={(e) => scrollToSection(e, 'about')} className="ng-nav-link">About</a>
+            <a href="#values" onClick={(e) => scrollToSection(e, 'values')} className="ng-nav-link">Values</a>
+            <a href="#investors" onClick={(e) => scrollToSection(e, 'investors')} className="ng-nav-link">Investors</a>
           </nav>
 
           {/* Right Actions */}
@@ -273,7 +273,7 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             <a href="/nubira-creation" onClick={handleCreationClick} className="ng-btn-outline">
               Nubira Creation
             </a>
-            <a href="#contact" className="ng-contact-btn">
+            <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="ng-contact-btn">
               <span>Contact</span>
             </a>
           </div>
@@ -313,13 +313,13 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
             <p className="ng-hero-desc">
               Six independent businesses empowering local merchants, factory floors, daily commuters, and regional artisans across India’s growing towns.
             </p>
-            <a href="#brands" className="ng-btn-primary">
+            <a href="#brands" onClick={(e) => scrollToSection(e, 'brands')} className="ng-btn-primary">
               <span>Explore Our Brands</span>
               <span>→</span>
             </a>
 
             {/* Eternal-style Scroll Cue */}
-            <a href="#brands" className="ng-scroll-cue" aria-label="Scroll to brands">
+            <a href="#brands" onClick={(e) => scrollToSection(e, 'brands')} className="ng-scroll-cue" aria-label="Scroll to brands">
               <motion.svg
                 width="16"
                 height="16"
@@ -348,7 +348,20 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
                     width: item.width,
                     height: item.height,
                   }
-                  return (
+                  const scrollToSection = (e: React.MouseEvent, id?: string) => {
+    e.preventDefault()
+    if (!id) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    const el = document.getElementById(id)
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 76
+      window.scrollTo({ top: y, behavior: 'smooth' })
+    }
+  }
+
+  return (
                     <motion.div
                       key={item.id}
                       className="ng-free-slot"
@@ -641,7 +654,76 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
         </div>
       </section>
 
-      {/* SECTION 5: FOOTER (Deep Navy #13214E) */}
+      {/* SECTION 5: INVESTORS */}
+      <section id="investors" className="ng-investors-section">
+        <div className="ng-container">
+          <div className="ng-section-header">
+            <div>
+              <h2 className="ng-section-title">Built for enduring, multi-decade value</h2>
+              <p className="ng-section-subtitle">
+                Disciplined capital allocation, shared operational infrastructure, and deep roots in India’s fastest-growing regional markets.
+              </p>
+              <div className="ng-accent-bar"></div>
+            </div>
+          </div>
+
+          <div className="ng-investors-grid">
+            <motion.div
+              className="ng-investor-card"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: 0 }}
+            >
+              <div className="ng-investor-eyebrow">01 · Governance</div>
+              <h3 className="ng-investor-title">Capital Discipline</h3>
+              <p className="ng-investor-desc">
+                Every operating company is built on unit-level profitability, transparent reporting, and patient reinvestment.
+              </p>
+            </motion.div>
+
+            <motion.div
+              className="ng-investor-card"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+            >
+              <div className="ng-investor-eyebrow">02 · Synergy</div>
+              <h3 className="ng-investor-title">Shared Infrastructure</h3>
+              <p className="ng-investor-desc">
+                Our brands share engineering, supply-chain intelligence, and distribution networks across India’s heartland.
+              </p>
+            </motion.div>
+
+            <motion.div
+              className="ng-investor-card"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: 0.16 }}
+            >
+              <div className="ng-investor-eyebrow">03 · Scale</div>
+              <h3 className="ng-investor-title">Real-Economy Reach</h3>
+              <p className="ng-investor-desc">
+                Direct participation in high-frequency everyday sectors: B2B trade, apparel manufacturing, mobility, and craft.
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="ng-investor-cta-bar">
+            <span className="ng-investor-cta-text">
+              Interested in partnering, investing, or requesting our group overview?
+            </span>
+            <a href="mailto:contact@nubiragroup.com" className="ng-btn-primary">
+              <span>Investor Inquiries</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6: FOOTER (Deep Navy #13214E) */}
       <div id="contact" className="ng-footer-wrap">
         <footer className="ng-footer">
           <div className="ng-container">
@@ -694,9 +776,9 @@ export default function NubiraGroupLanding({ onNavigateToCreation }: NubiraGroup
               <div className="ng-footer-col">
                 <h4>Group</h4>
                 <ul>
-                  <li><a href="#about">About Us</a></li>
-                  <li><a href="#values">Shared Values</a></li>
-                  <li><a href="#about">Investors</a></li>
+                  <li><a href="#about" onClick={(e) => scrollToSection(e, 'about')}>About Us</a></li>
+                  <li><a href="#values" onClick={(e) => scrollToSection(e, 'values')}>Shared Values</a></li>
+                  <li><a href="#investors" onClick={(e) => scrollToSection(e, 'investors')}>Investors</a></li>
                   <li><a href="mailto:contact@nubiragroup.com">Contact Us</a></li>
                 </ul>
               </div>
